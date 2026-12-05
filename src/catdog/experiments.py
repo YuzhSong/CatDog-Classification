@@ -19,6 +19,10 @@ def check_plan(directory: str | Path = "configs/experiments") -> dict:
     configs = experiment_configs(directory)
     if not configs:
         raise ValueError("No experiment configs found")
+    if any(c.plan == "phase3" for c in configs):
+        from catdog.phase3 import validate_phase3
+
+        return validate_phase3(configs)
     by_id = {config.experiment_id: config for config in configs}
     if len(by_id) != len(configs):
         raise ValueError("Duplicate experiment IDs")
@@ -102,6 +106,9 @@ def summarize(output_root: str | Path = "outputs") -> dict:
         }
         row |= {
             "best_val_accuracy": val["accuracy"],
+            "plan": config.get("plan", ""),
+            "owner_role": config.get("owner_role", ""),
+            "hypothesis": config.get("hypothesis", ""),
             "best_val_macro_f1": val["macro_f1"],
             "best_val_loss": val["loss"],
             "parameters": result["complexity"]["parameters"],
@@ -197,7 +204,10 @@ def summarize(output_root: str | Path = "outputs") -> dict:
     report = {
         "completed_runs": len(results),
         "completed_tuning_configurations": count,
-        "planned_tuning_configurations": 10,
+        "planned_tuning_configurations": 12
+        if Path(output_root).name == "phase3"
+        or any(r["config"].get("plan") == "phase3" for r in results)
+        else 10,
         "summary": str(root / "summary.csv"),
     }
     write_json(root / "progress.json", report)

@@ -361,7 +361,7 @@ def _train(config: Config, run_dir: Path, resume: bool) -> dict:
             and not config.synthetic
             and config.train_fraction == 1
             and config.pretrained
-            and config.experiment_id.startswith("T")
+            and (config.experiment_id.startswith("T") or config.plan == "phase3")
         ),
         "config": config.to_dict(),
         "config_fingerprint": config.fingerprint,

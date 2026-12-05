@@ -1,0 +1,10 @@
+extends: "../experiments/B01_vgg11.yaml"
+experiment_id: "V04"
+plan: "phase3"
+baseline: "B01"
+owner_role: "组员A"
+changed_factor: "weight_decay"
+purpose: "单因素调参：更强权重衰减能否缩小泛化差距"
+hypothesis: "更强权重衰减能否缩小泛化差距"
+output_root: "outputs/phase3"
+weight_decay: 0.05

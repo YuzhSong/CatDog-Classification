@@ -1,0 +1,10 @@
+extends: "../experiments/B01_vgg11.yaml"
+experiment_id: "V01"
+plan: "phase3"
+baseline: "B01"
+owner_role: "组员A"
+changed_factor: "learning_rate"
+purpose: "单因素调参：较低学习率能否改善验证表现并减轻波动"
+hypothesis: "较低学习率能否改善验证表现并减轻波动"
+output_root: "outputs/phase3"
+learning_rate: 3e-05

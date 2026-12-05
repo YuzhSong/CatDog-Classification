@@ -18,4 +18,6 @@ jobs:
       - run: ruff check .
       - run: ruff format --check .
       - run: python project.py check
+      - run: python project.py check --config-dir configs/phase3
+      - run: python project.py suite --config-dir configs/phase3 --dry-run
       - run: pytest -q

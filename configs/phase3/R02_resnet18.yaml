@@ -1,0 +1,10 @@
+extends: "../experiments/B02_resnet18.yaml"
+experiment_id: "R02"
+plan: "phase3"
+baseline: "B02"
+owner_role: "组员B"
+changed_factor: "learning_rate"
+purpose: "单因素调参：较高学习率是否改善收敛效率"
+hypothesis: "较高学习率是否改善收敛效率"
+output_root: "outputs/phase3"
+learning_rate: 0.0003

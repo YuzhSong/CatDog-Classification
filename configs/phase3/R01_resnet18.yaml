@@ -1,0 +1,10 @@
+extends: "../experiments/B02_resnet18.yaml"
+experiment_id: "R01"
+plan: "phase3"
+baseline: "B02"
+owner_role: "组员B"
+changed_factor: "learning_rate"
+purpose: "单因素调参：较低学习率能否改善验证平台"
+hypothesis: "较低学习率能否改善验证平台"
+output_root: "outputs/phase3"
+learning_rate: 3e-05

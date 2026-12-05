@@ -51,6 +51,10 @@ def main():
         "summarize", help="Aggregate completed runs without using test scores"
     )
     summary.add_argument("--output-root", default="outputs")
+    phase3 = commands.add_parser(
+        "phase3-report", help="Compare phase3 validation runs to Baselines"
+    )
+    phase3.add_argument("--output-root", default="outputs/phase3")
     timing = commands.add_parser("timings", help="Estimate full-data workload from real short runs")
     timing.add_argument("--output-root", default="outputs/quick")
     select = commands.add_parser(
@@ -106,6 +110,10 @@ def execute(args):
             configs = [load_config(args.config)]
         elif args.command == "suite":
             configs = experiment_configs(args.config_dir)
+            if any(c.plan == "phase3" for c in configs):
+                from catdog.phase3 import validate_phase3
+
+                validate_phase3(configs)
             if args.ids:
                 missing = set(args.ids) - {config.experiment_id for config in configs}
                 if missing:
@@ -139,6 +147,16 @@ def execute(args):
                 config = replace(config, device=args.device)
             if getattr(args, "workers", None) is not None:
                 config = replace(config, num_workers=args.workers)
+            if config.plan == "phase3":
+                from catdog.phase3 import validate_phase3
+
+                validate_phase3([config], complete=False)
+                from pathlib import Path
+
+                if not Path(config.split_file).is_file():
+                    raise FileNotFoundError(
+                        "Phase3 requires the existing fixed Baseline split file"
+                    )
             try:
                 run_with_retries(config, train, getattr(args, "retries", 0), args.resume)
                 summarize(config.output_root)
@@ -154,6 +172,10 @@ def execute(args):
         from catdog.experiments import summarize
 
         return summarize(args.output_root)
+    if args.command == "phase3-report":
+        from catdog.phase3 import comparison
+
+        return comparison(args.output_root)
     if args.command == "timings":
         from catdog.timing import timing_report
 

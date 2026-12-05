@@ -1,0 +1,10 @@
+extends: "../experiments/B02_resnet18.yaml"
+experiment_id: "R03"
+plan: "phase3"
+baseline: "B02"
+owner_role: "组员B"
+changed_factor: "weight_decay"
+purpose: "单因素调参：移除权重衰减对泛化有何影响"
+hypothesis: "移除权重衰减对泛化有何影响"
+output_root: "outputs/phase3"
+weight_decay: 0.0

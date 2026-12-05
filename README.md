@@ -16,6 +16,18 @@ Cat vs. Dog Classification: CNN and Vision Transformer Benchmark
 
 **第二阶段 B01–B03 已完成**：三模型完整训练集、统一 10 epochs 的正式基线验证结果为 VGG11 92.10%、ResNet18 94.35%、ViT-Small/16 96.20%。完整指标、曲线和过拟合分析见 [Baseline 实验报告](docs/BASELINE_REPORT.md)。本阶段没有执行调参或独立测试。
 
+**第三阶段准备入口：[五人任务交接与 Review](docs/PHASE3_HANDOFF.md)**。新方案位于 `configs/phase3/`：A 负责 V01–V04，B 负责 R01–R04，项目负责人负责 ViT 的 T01–T04，C 负责 PPT/原理/图表，D 负责 Word/Demo/平台材料。12 组配置尚未正式运行；先 Review 再启动。旧 `configs/experiments/` 保留供历史兼容，新结果使用 `outputs/phase3/` 隔离同名 T 编号。
+
+```bash
+# 本次允许的检查：不训练，不下载数据或模型
+python project.py check --config-dir configs/phase3
+python project.py suite --config-dir configs/phase3 --dry-run
+# 将来结果出现后生成相对 Baseline 的比较表，不启动最终训练
+python project.py phase3-report --output-root outputs/phase3
+```
+
+当前训练成员直接复用服务器 `/root/.venvs/catdog/bin/python`。本地无需按下方历史安装示例下载训练依赖。四组运行、恢复、PR 协作及分析模板见交接文档；下方旧 13 组及最终训练命令是历史/后续流程，不属于本轮准备任务。
+
 ## 固定实验协议
 
 | 项目 | 约定 |

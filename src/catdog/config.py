@@ -17,6 +17,10 @@ class Config:
     model: str = "resnet18"
     baseline: str = ""
     purpose: str = ""
+    plan: str = ""
+    owner_role: str = ""
+    hypothesis: str = ""
+    changed_factor: str = ""
     seed: int = 42
     split_seed: int = 42
     data_root: str = "data"
@@ -72,6 +76,9 @@ class Config:
     def fingerprint(self) -> str:
         # Execution location/device can change when moving a run to another machine.
         data = self.to_dict()
+        # New descriptive metadata must not invalidate historical checkpoints.
+        for key in ("plan", "owner_role", "hypothesis", "changed_factor"):
+            data.pop(key)
         for key in ("output_root", "data_root", "split_file", "device", "num_workers", "profile"):
             data.pop(key)
         return hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
