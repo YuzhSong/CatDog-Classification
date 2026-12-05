@@ -53,6 +53,8 @@
 
 锁定 8000/2000/2000 划分、seed=42、10 epochs、batch=32、AdamW、5% warmup + cosine、预训练来源及全参数微调。校验以归档 Baseline 配置为依据，不能通过一起修改 `base.yaml` 绕过协议。不要更改共享基线或训练核心；Review 前仅修改自己 YAML 的那个因素及假设。已跑过的配置不能原地改参数后续训，应先由负责人规划新编号/方案版本。
 
+YAML 学习率请写 `0.00003` / `0.0003`；不要写可能被 PyYAML 当作字符串的 `3e-5`。数值类型错误会给出配置错误提示。
+
 ## 编号兼容与结果位置
 
 旧 `configs/experiments/T01–T10` 全部保留，旧 T01 是 VGG，而新 T01 是 ViT。必须始终使用 `--config-dir configs/phase3` 或完整新文件路径。新结果在 `outputs/phase3/<ID>/seed42/`，旧结果在 `outputs/<ID>/seed42/`，不会撞目录。ID 在本方案内唯一，完整身份为 `(plan, experiment_id, seed)`。

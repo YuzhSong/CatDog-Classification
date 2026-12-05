@@ -1,0 +1,150 @@
+{
+  "plan": "phase3",
+  "tuning_count": 12,
+  "deltas": [
+    {
+      "id": "R01",
+      "baseline": "B02",
+      "owner_role": "组员B",
+      "changes": {
+        "learning_rate": {
+          "from": 0.0001,
+          "to": 3e-05
+        }
+      },
+      "hypothesis": "较低学习率能否改善验证平台"
+    },
+    {
+      "id": "R02",
+      "baseline": "B02",
+      "owner_role": "组员B",
+      "changes": {
+        "learning_rate": {
+          "from": 0.0001,
+          "to": 0.0003
+        }
+      },
+      "hypothesis": "较高学习率是否改善收敛效率"
+    },
+    {
+      "id": "R03",
+      "baseline": "B02",
+      "owner_role": "组员B",
+      "changes": {
+        "weight_decay": {
+          "from": 0.01,
+          "to": 0.0
+        }
+      },
+      "hypothesis": "移除权重衰减对泛化有何影响"
+    },
+    {
+      "id": "R04",
+      "baseline": "B02",
+      "owner_role": "组员B",
+      "changes": {
+        "augmentation": {
+          "from": "flip",
+          "to": "color_jitter"
+        }
+      },
+      "hypothesis": "轻度颜色增强是否提高验证表现"
+    },
+    {
+      "id": "T01",
+      "baseline": "B03",
+      "owner_role": "项目负责人",
+      "changes": {
+        "learning_rate": {
+          "from": 0.0001,
+          "to": 3e-05
+        }
+      },
+      "hypothesis": "较低学习率是否在保持准确率时降低验证Loss"
+    },
+    {
+      "id": "T02",
+      "baseline": "B03",
+      "owner_role": "项目负责人",
+      "changes": {
+        "learning_rate": {
+          "from": 0.0001,
+          "to": 0.0003
+        }
+      },
+      "hypothesis": "较高学习率对Transformer微调稳定性有何影响"
+    },
+    {
+      "id": "T03",
+      "baseline": "B03",
+      "owner_role": "项目负责人",
+      "changes": {
+        "weight_decay": {
+          "from": 0.01,
+          "to": 0.05
+        }
+      },
+      "hypothesis": "更强正则化能否减轻验证Loss回升"
+    },
+    {
+      "id": "T04",
+      "baseline": "B03",
+      "owner_role": "项目负责人",
+      "changes": {
+        "augmentation": {
+          "from": "flip",
+          "to": "color_jitter"
+        }
+      },
+      "hypothesis": "轻度颜色增强能否改善低分辨率迁移泛化"
+    },
+    {
+      "id": "V01",
+      "baseline": "B01",
+      "owner_role": "组员A",
+      "changes": {
+        "learning_rate": {
+          "from": 0.0001,
+          "to": 3e-05
+        }
+      },
+      "hypothesis": "较低学习率能否改善验证表现并减轻波动"
+    },
+    {
+      "id": "V02",
+      "baseline": "B01",
+      "owner_role": "组员A",
+      "changes": {
+        "learning_rate": {
+          "from": 0.0001,
+          "to": 0.0003
+        }
+      },
+      "hypothesis": "较高学习率是否更快收敛或损害泛化"
+    },
+    {
+      "id": "V03",
+      "baseline": "B01",
+      "owner_role": "组员A",
+      "changes": {
+        "augmentation": {
+          "from": "flip",
+          "to": "color_jitter"
+        }
+      },
+      "hypothesis": "轻度颜色增强能否缓解过拟合"
+    },
+    {
+      "id": "V04",
+      "baseline": "B01",
+      "owner_role": "组员A",
+      "changes": {
+        "weight_decay": {
+          "from": 0.01,
+          "to": 0.05
+        }
+      },
+      "hypothesis": "更强权重衰减能否缩小泛化差距"
+    }
+  ]
+}

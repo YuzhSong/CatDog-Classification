@@ -23,6 +23,11 @@ def test_phase3_plan_values_and_roles():
         assert by_id[identity].augmentation == "color_jitter"
 
 
+def test_yaml_scientific_string_has_actionable_error():
+    with pytest.raises(ValueError, match="must be numeric"):
+        Config(learning_rate="3e-5").validate()
+
+
 @pytest.mark.parametrize(
     "override",
     [

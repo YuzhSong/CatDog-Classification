@@ -47,6 +47,9 @@ class Config:
     synthetic: bool = False
 
     def validate(self) -> Config:
+        for key in ("learning_rate", "weight_decay", "warmup_ratio", "train_fraction"):
+            if type(getattr(self, key)) not in (int, float):
+                raise ValueError(f"{key} must be numeric; use decimals such as 0.00003 in YAML")
         if self.model not in MODELS:
             raise ValueError(f"Unknown model: {self.model}")
         if not re.fullmatch(r"[A-Za-z0-9_-]+", self.experiment_id):
