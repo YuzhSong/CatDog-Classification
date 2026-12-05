@@ -10,6 +10,8 @@ Cat vs. Dog Classification: CNN and Vision Transformer Benchmark
 
 单服务器协作、配置交接和最终交付见 [协作流程](docs/TEAM_WORKFLOW.md)。先运行三模型短试跑与基线，再由模型模块依据结果修订调参候选；现有 10 组配置是可执行起点。SSH 信息仅保存在本地忽略文件中。
 
+初次本地检查与真实 4090 短试跑记录见 [验证记录](docs/VERIFICATION.md)。
+
 ## 固定实验协议
 
 | 项目 | 约定 |
