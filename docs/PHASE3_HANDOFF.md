@@ -65,6 +65,19 @@ YAML 学习率请写 `0.00003` / `0.0003`；不要写可能被 PyYAML 当作字�
 
 服务器从 `/root/CatDog-Classification` 工作，使用已存在的 `/root/.venvs/catdog/bin/python`。本地仅编辑源码/配置/文档；无需下载数据和权重。
 
+本次由于 SSH 无法握手，没有把新代码自动同步到服务器。连接恢复后先确认工作区无未提交修改，再更新到团队已 Review 的版本；有修改先协调保留，不执行强制覆盖：
+
+```bash
+cd /root/CatDog-Classification
+git status --short
+# 工作区干净且团队同意更新后执行；HTTPS 获取公开仓库无需上传私钥
+git fetch https://github.com/YuzhSong/CatDog-Classification.git main
+git merge --ff-only FETCH_HEAD
+git rev-parse HEAD
+```
+
+确认 commit 与 Review 记录一致，再执行下方 check/dry-run。后续模型实验仍复用已有环境和数据，无需重新安装训练框架。
+
 Review 前仅执行无训练检查：
 
 ```bash
