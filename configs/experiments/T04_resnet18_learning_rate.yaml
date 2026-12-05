@@ -1,0 +1,6 @@
+extends: ../base.yaml
+experiment_id: T04
+model: resnet18
+baseline: B02
+purpose: Change only learning_rate relative to B02
+learning_rate: 3.0e-05

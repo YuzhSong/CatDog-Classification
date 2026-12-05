@@ -1,0 +1,6 @@
+extends: ../base.yaml
+experiment_id: T07
+model: resnet18
+baseline: B02
+purpose: Change only augmentation relative to B02
+augmentation: color_jitter

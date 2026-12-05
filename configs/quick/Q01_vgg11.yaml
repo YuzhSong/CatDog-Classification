@@ -1,0 +1,8 @@
+extends: ../base.yaml
+experiment_id: Q01
+model: vgg11
+purpose: Real-data 10 percent GPU and pipeline check; excluded from tuning count
+stage: smoke
+epochs: 2
+train_fraction: 0.1
+output_root: outputs/quick

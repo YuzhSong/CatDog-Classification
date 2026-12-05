@@ -1,0 +1,6 @@
+extends: ../base.yaml
+experiment_id: T08
+model: vit_small
+baseline: B03
+purpose: Change only learning_rate relative to B03
+learning_rate: 3.0e-05

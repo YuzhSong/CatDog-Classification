@@ -1,0 +1,6 @@
+extends: ../base.yaml
+experiment_id: T06
+model: resnet18
+baseline: B02
+purpose: Change only weight_decay relative to B02
+weight_decay: 0.0

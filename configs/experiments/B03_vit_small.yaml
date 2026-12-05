@@ -1,0 +1,4 @@
+extends: ../base.yaml
+experiment_id: B03
+model: vit_small
+purpose: Pretrained full-parameter baseline

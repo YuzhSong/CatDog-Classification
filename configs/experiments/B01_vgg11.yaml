@@ -1,0 +1,4 @@
+extends: ../base.yaml
+experiment_id: B01
+model: vgg11
+purpose: Pretrained full-parameter baseline

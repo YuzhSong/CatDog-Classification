@@ -1,0 +1,6 @@
+extends: ../base.yaml
+experiment_id: T02
+model: vgg11
+baseline: B01
+purpose: Change only learning_rate relative to B01
+learning_rate: 0.0003

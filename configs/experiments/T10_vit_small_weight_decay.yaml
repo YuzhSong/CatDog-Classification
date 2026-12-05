@@ -1,0 +1,6 @@
+extends: ../base.yaml
+experiment_id: T10
+model: vit_small
+baseline: B03
+purpose: Change only weight_decay relative to B03
+weight_decay: 0.0

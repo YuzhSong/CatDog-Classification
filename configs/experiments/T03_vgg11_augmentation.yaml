@@ -1,0 +1,6 @@
+extends: ../base.yaml
+experiment_id: T03
+model: vgg11
+baseline: B01
+purpose: Change only augmentation relative to B01
+augmentation: color_jitter
