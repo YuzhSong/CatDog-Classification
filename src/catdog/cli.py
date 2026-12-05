@@ -19,7 +19,7 @@ def main():
     prepare.add_argument("--config", default="configs/experiments/B01_vgg11.yaml")
     prepare.add_argument("--download", action="store_true")
     check = commands.add_parser(
-        "check", help="Validate the three baselines and ten one-factor changes"
+        "check", help="Validate the historical or phase3 experiment plan"
     )
     check.add_argument("--config-dir", default="configs/experiments")
     fit = commands.add_parser("train", help="Train one configuration; validation only")

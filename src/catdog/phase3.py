@@ -173,7 +173,6 @@ def comparison(output_root="outputs/phase3"):
     selection = {
         "complete": len(by_id) == 12,
         "test_set_used": False,
-        "provisional_validation_choices": {m: max(v)[2] for m, v in candidates.items()},
         "criterion": (
             "Validation accuracy, then lower validation loss; baseline retained on exact tie"
         ),
