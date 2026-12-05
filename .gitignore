@@ -19,3 +19,5 @@ outputs/
 *.tar.gz
 .idea/
 .vscode/
+docs/evidence/phase1/cleanup-plan.json
+docs/evidence/phase1/cleanup-result.json

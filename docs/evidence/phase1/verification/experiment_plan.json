@@ -1,0 +1,106 @@
+{
+  "baseline_count": 3,
+  "tuning_count": 10,
+  "deltas": [
+    {
+      "id": "T01",
+      "baseline": "B01",
+      "changes": {
+        "learning_rate": {
+          "from": 0.0001,
+          "to": 3e-05
+        }
+      }
+    },
+    {
+      "id": "T02",
+      "baseline": "B01",
+      "changes": {
+        "learning_rate": {
+          "from": 0.0001,
+          "to": 0.0003
+        }
+      }
+    },
+    {
+      "id": "T03",
+      "baseline": "B01",
+      "changes": {
+        "augmentation": {
+          "from": "flip",
+          "to": "color_jitter"
+        }
+      }
+    },
+    {
+      "id": "T04",
+      "baseline": "B02",
+      "changes": {
+        "learning_rate": {
+          "from": 0.0001,
+          "to": 3e-05
+        }
+      }
+    },
+    {
+      "id": "T05",
+      "baseline": "B02",
+      "changes": {
+        "learning_rate": {
+          "from": 0.0001,
+          "to": 0.0003
+        }
+      }
+    },
+    {
+      "id": "T06",
+      "baseline": "B02",
+      "changes": {
+        "weight_decay": {
+          "from": 0.01,
+          "to": 0.0
+        }
+      }
+    },
+    {
+      "id": "T07",
+      "baseline": "B02",
+      "changes": {
+        "augmentation": {
+          "from": "flip",
+          "to": "color_jitter"
+        }
+      }
+    },
+    {
+      "id": "T08",
+      "baseline": "B03",
+      "changes": {
+        "learning_rate": {
+          "from": 0.0001,
+          "to": 3e-05
+        }
+      }
+    },
+    {
+      "id": "T09",
+      "baseline": "B03",
+      "changes": {
+        "learning_rate": {
+          "from": 0.0001,
+          "to": 0.0003
+        }
+      }
+    },
+    {
+      "id": "T10",
+      "baseline": "B03",
+      "changes": {
+        "weight_decay": {
+          "from": 0.01,
+          "to": 0.0
+        }
+      }
+    }
+  ]
+}

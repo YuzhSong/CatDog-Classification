@@ -1,0 +1,105 @@
+{
+  "vgg11": {
+    "meta": {
+      "architecture": "torchvision.vgg11",
+      "weights": "VGG11_Weights.IMAGENET1K_V1",
+      "url": "https://download.pytorch.org/models/vgg11-8a719046.pth",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "interpolation": "bilinear",
+      "resize_size": 256,
+      "pretrained_loaded": false,
+      "pretraining_data": "ImageNet-1k",
+      "image_size": 224,
+      "fine_tuning": "all_parameters"
+    },
+    "complexity": {
+      "parameters": 128774530,
+      "trainable_parameters": 128774530,
+      "macs": 7605027328,
+      "flops_2x_macs": 15210054656,
+      "unsupported_ops": {
+        "aten::max_pool2d": 5
+      },
+      "profile_status": "fvcore_one_multiply_add_counts_as_one"
+    }
+  },
+  "resnet18": {
+    "meta": {
+      "architecture": "torchvision.resnet18",
+      "weights": "ResNet18_Weights.IMAGENET1K_V1",
+      "url": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "interpolation": "bilinear",
+      "resize_size": 256,
+      "pretrained_loaded": false,
+      "pretraining_data": "ImageNet-1k",
+      "image_size": 224,
+      "fine_tuning": "all_parameters"
+    },
+    "complexity": {
+      "parameters": 11177538,
+      "trainable_parameters": 11177538,
+      "macs": 1818554880,
+      "flops_2x_macs": 3637109760,
+      "unsupported_ops": {
+        "aten::max_pool2d": 1,
+        "aten::add_": 8
+      },
+      "profile_status": "fvcore_one_multiply_add_counts_as_one"
+    }
+  },
+  "vit_small": {
+    "meta": {
+      "architecture": "vit_small_patch16_224.augreg_in1k",
+      "weights": "vit_small_patch16_224.augreg_in1k",
+      "url": "https://huggingface.co/timm/vit_small_patch16_224.augreg_in1k",
+      "mean": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "std": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "interpolation": "bicubic",
+      "resize_size": 248,
+      "pretrained_loaded": false,
+      "pretraining_data": "ImageNet-1k",
+      "image_size": 224,
+      "fine_tuning": "all_parameters"
+    },
+    "complexity": {
+      "parameters": 21666434,
+      "trainable_parameters": 21666434,
+      "macs": 4607955072,
+      "flops_2x_macs": 9215910144,
+      "unsupported_ops": {
+        "aten::add": 25,
+        "aten::mul": 12,
+        "aten::softmax": 12,
+        "aten::gelu": 12
+      },
+      "profile_status": "fvcore_one_multiply_add_counts_as_one"
+    }
+  }
+}

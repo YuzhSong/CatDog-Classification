@@ -1,0 +1,21 @@
+{
+  "counts": {
+    "train": 8000,
+    "val": 2000,
+    "test": 2000
+  },
+  "tensor_shape": [
+    3,
+    224,
+    224
+  ],
+  "prediction_pipeline": {
+    "prediction": "dog",
+    "probabilities": {
+      "cat": 0.49122756719589233,
+      "dog": 0.5087724328041077
+    },
+    "checkpoint": "outputs/smoke/smoke_resnet18/seed42/best.pt",
+    "synthetic_training": true
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "exact_duplicate_groups": 0,
+  "cross_split_exact_duplicate_groups": 0,
+  "cross_split_samples": 0,
+  "cross_split_pairs": {
+    "train-val": 0,
+    "train-test": 0,
+    "val-test": 0
+  },
+  "groups": []
+}

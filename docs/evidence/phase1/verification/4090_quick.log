@@ -1,0 +1,74 @@
+Verified SHA-256 for CIFAR-10 and all three pretrained weight files
+.............                                                            [100%]
+13 passed in 7.86s
+{
+  "split_file": "data/splits/cifar10_catdog_seed42.json",
+  "counts": {
+    "train": 8000,
+    "val": 2000,
+    "test": 2000
+  }
+}
+/root/.venvs/catdog/lib/python3.12/site-packages/torch/autograd/graph.py:823: UserWarning: adaptive_avg_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:92.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+Q01 epoch 1/2: train_loss=0.6047 val_loss=0.5700 val_acc=0.7000
+Q01 epoch 2/2: train_loss=0.3808 val_loss=0.4256 val_acc=0.8120
+Q02 epoch 1/2: train_loss=0.5071 val_loss=0.4252 val_acc=0.7945
+Q02 epoch 2/2: train_loss=0.2338 val_loss=0.3830 val_acc=0.8115
+/root/.venvs/catdog/lib/python3.12/site-packages/torch/autograd/graph.py:823: UserWarning: Flash Attention defaults to a non-deterministic algorithm. To explicitly enable determinism call torch.use_deterministic_algorithms(True, warn_only=False). (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/attention_backward.cu:102.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+Q03 epoch 1/2: train_loss=0.4145 val_loss=0.2463 val_acc=0.8935
+Q03 epoch 2/2: train_loss=0.1224 val_loss=0.2077 val_acc=0.9180
+{
+  "runs_requested": 3,
+  "failed": []
+}
+{
+  "models": [
+    {
+      "model": "vgg11",
+      "train_samples": 800,
+      "val_samples": 2000,
+      "train_fraction": 0.1,
+      "measured_train_seconds_per_epoch": 1.7530755400657654,
+      "measured_val_seconds_per_epoch": 1.2587914410978556,
+      "measured_total_seconds_per_epoch": 6.907724181190133,
+      "estimated_full_data_seconds_per_epoch": 22.68540404178202,
+      "estimated_screening_seconds": 907.4161616712809,
+      "estimated_one_final_seed_seconds": 453.70808083564043,
+      "peak_cuda_gib": 3.089362144470215
+    },
+    {
+      "model": "resnet18",
+      "train_samples": 800,
+      "val_samples": 2000,
+      "train_fraction": 0.1,
+      "measured_train_seconds_per_epoch": 0.9258634112775326,
+      "measured_val_seconds_per_epoch": 1.315608149394393,
+      "measured_total_seconds_per_epoch": 2.7091683354228735,
+      "estimated_full_data_seconds_per_epoch": 11.041939036920667,
+      "estimated_screening_seconds": 552.0969518460333,
+      "estimated_one_final_seed_seconds": 220.83878073841333,
+      "peak_cuda_gib": 0.6051425933837891
+    },
+    {
+      "model": "vit_small",
+      "train_samples": 800,
+      "val_samples": 2000,
+      "train_fraction": 0.1,
+      "measured_train_seconds_per_epoch": 1.5204754769802094,
+      "measured_val_seconds_per_epoch": 1.4302041865885258,
+      "measured_total_seconds_per_epoch": 3.5903987176716328,
+      "estimated_full_data_seconds_per_epoch": 17.274678010493517,
+      "estimated_screening_seconds": 690.9871204197407,
+      "estimated_one_final_seed_seconds": 345.49356020987034,
+      "peak_cuda_gib": 1.428009033203125
+    }
+  ],
+  "models_measured": 3,
+  "all_three_models_measured": true,
+  "estimated_13_screening_hours": 0.5973611760936264,
+  "estimated_three_final_models_one_seed_hours": 0.28334456160664556,
+  "method": "Scale training time by 1/train_fraction; keep validation and measured IO overhead",
+  "limitations": "Estimate only; excludes setup, downloads, failures and extra optimization; short-run timing can drift"
+}

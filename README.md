@@ -12,6 +12,8 @@ Cat vs. Dog Classification: CNN and Vision Transformer Benchmark
 
 初次本地检查与真实 4090 短试跑记录见 [验证记录](docs/VERIFICATION.md)。
 
+第一阶段交付范围、补充问题处理和本地清理状态见 [第一阶段验收报告](docs/PHASE1_ACCEPTANCE.md)。后续训练在服务器执行，本地以源码、配置、文档和轻量证据为主。
+
 ## 固定实验协议
 
 | 项目 | 约定 |

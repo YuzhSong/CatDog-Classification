@@ -1,0 +1,9 @@
+{
+  "server_project": "/root/CatDog-Classification",
+  "server_python": "/root/.venvs/catdog/bin/python",
+  "gpu": "NVIDIA GeForce RTX 4090 24GB",
+  "torch": "2.6.0+cu124",
+  "source_commit": "3806045ea176a6f1ead80b407798cfd5bfb868ee",
+  "quick_log": "outputs/ops/quick.log",
+  "formal_training_started": false
+}

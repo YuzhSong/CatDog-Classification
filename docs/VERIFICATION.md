@@ -27,7 +27,7 @@
 
 ## 证据位置与后续工作
 
-服务器代码位于 `/root/CatDog-Classification`，虚拟环境位于 `/root/.venvs/catdog`。短试跑结果在 `outputs/quick/Q01`、`Q02`、`Q03`；运行日志在 `outputs/ops/quick.log`，汇总在 `outputs/quick/timing_report.json`。本地已保存日志与汇总到 `outputs/verification/`。这些运行产物及权重不纳入 Git。
+服务器代码位于 `/root/CatDog-Classification`，虚拟环境位于 `/root/.venvs/catdog`。短试跑结果在 `outputs/quick/Q01`、`Q02`、`Q03`；运行日志在 `outputs/ops/quick.log`，汇总在 `outputs/quick/timing_report.json`。本地轻量证据现保存在 `docs/evidence/phase1/verification/`，供清理本地环境和大文件后继续验收。完整运行产物及权重不纳入 Git。
 
 **短试跑不计入正式基线和 10 次调参。正式 13 组、最终完整训练、独立测试、针对性优化、PPT/Word 报告和课程平台提交尚未完成。** 下一步先顺序运行 B01–B03，再由对应模型模块基于基线结果确认或修订调参配置。
 
