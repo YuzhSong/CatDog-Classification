@@ -165,7 +165,9 @@ def comparison(output_root="outputs/phase3"):
             )
             candidates[c.model].append((v["accuracy"], -v["loss"], c.experiment_id))
         rows.append(row)
-    summarize(output_root)
+    progress = summarize(output_root)
+    progress["planned_tuning_configurations"] = 12
+    write_json(Path(output_root) / "progress.json", progress)
     path = Path(output_root)
     write_csv(path / "baseline_comparison.csv", rows)
     selection = {

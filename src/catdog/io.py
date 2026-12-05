@@ -6,8 +6,6 @@ import json
 import subprocess
 from pathlib import Path
 
-import torch
-
 
 def write_json(path: str | Path, data: object) -> None:
     path = Path(path)
@@ -26,6 +24,8 @@ def sha256(path: str | Path) -> str:
 
 
 def save_checkpoint(path: Path, state: dict) -> None:
+    import torch
+
     temporary = path.with_suffix(".pt.tmp")
     torch.save(state, temporary)
     temporary.replace(path)

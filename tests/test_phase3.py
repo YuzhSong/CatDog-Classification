@@ -81,6 +81,7 @@ def test_model_batch_dry_run_does_not_train(monkeypatch):
 def test_comparison_pending_deltas_and_baseline_retention(tmp_path):
     report = comparison(tmp_path)
     assert report["completed"] == 0 and not report["complete"]
+    assert read_json(tmp_path / "progress.json")["planned_tuning_configurations"] == 12
     assert set(report["provisional_validation_choices"].values()) == {"B01", "B02", "B03"}
     config = next(c for c in experiment_configs("configs/phase3") if c.experiment_id == "V01")
     r = read_json(BASELINES / "B01/result.json")

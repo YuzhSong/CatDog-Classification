@@ -4,7 +4,6 @@ from collections import defaultdict
 from dataclasses import replace
 from pathlib import Path
 
-import numpy as np
 import yaml
 
 from catdog.config import Config, load_config
@@ -70,6 +69,8 @@ def collect_results(output_root: str | Path) -> list[dict]:
 
 
 def summarize(output_root: str | Path = "outputs") -> dict:
+    import numpy as np
+
     results = collect_results(output_root)
     rows = []
     groups = defaultdict(list)

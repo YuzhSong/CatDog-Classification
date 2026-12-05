@@ -102,9 +102,7 @@ def execute(args):
             "counts": {s: len(manifest[s]) for s in ("train", "val", "test")},
         }
     if args.command in ("train", "suite", "smoke"):
-        from catdog.engine import train
         from catdog.experiments import experiment_configs, summarize
-        from catdog.queue import run_with_retries
 
         if args.command == "train":
             configs = [load_config(args.config)]
@@ -141,6 +139,9 @@ def execute(args):
                 )
                 for name in args.models
             ]
+        from catdog.engine import train
+        from catdog.queue import run_with_retries
+
         failures = []
         for config in configs:
             if args.device:

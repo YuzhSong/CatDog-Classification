@@ -7,4 +7,4 @@ changed_factor: "learning_rate"
 purpose: "单因素调参：较低学习率能否改善验证表现并减轻波动"
 hypothesis: "较低学习率能否改善验证表现并减轻波动"
 output_root: "outputs/phase3"
-learning_rate: 3e-05
+learning_rate: 0.00003
