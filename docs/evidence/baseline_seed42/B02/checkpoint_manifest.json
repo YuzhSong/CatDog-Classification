@@ -1,0 +1,9 @@
+{
+  "server_directory": "/root/CatDog-Classification/outputs/B02/seed42",
+  "best_sha256": "2fbc36c594a8d902e269b11e04a0c2f99f73ce6076c2e9bcabce8132e205a970",
+  "last_sha256": "893ca095734bdd7da55448cf39de22ff95b30e127e41e24aa2dc44783328011e",
+  "best_bytes": 44790654,
+  "last_bytes": 134284484,
+  "weights_exported": false,
+  "resume_state_verified": true
+}

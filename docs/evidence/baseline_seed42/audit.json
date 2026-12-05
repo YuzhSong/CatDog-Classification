@@ -1,0 +1,65 @@
+{
+  "passed": true,
+  "completed_baselines": [
+    "B01",
+    "B02",
+    "B03"
+  ],
+  "fixed_split_sha256": "c7a9d1dce2b836a300d6382d0d5cd6be86cfb22ef15d612ec167f7ea2f43913e",
+  "shared_protocol": {
+    "baseline": "",
+    "seed": 42,
+    "split_seed": 42,
+    "data_root": "data",
+    "split_file": "data/splits/cifar10_catdog_seed42.json",
+    "output_root": "outputs",
+    "pretrained": true,
+    "epochs": 10,
+    "batch_size": 32,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.01,
+    "optimizer": "adamw",
+    "momentum": 0.9,
+    "scheduler": "cosine",
+    "warmup_ratio": 0.05,
+    "augmentation": "flip",
+    "image_size": 224,
+    "amp": true,
+    "num_workers": 4,
+    "device": "cuda",
+    "deterministic": true,
+    "train_fraction": 1.0,
+    "profile": true,
+    "stage": "screening",
+    "synthetic": false
+  },
+  "validation_only": true,
+  "tuning_runs_executed": [],
+  "test_evaluations": [],
+  "paired_validation_errors": [
+    {
+      "a": "B01",
+      "b": "B02",
+      "a_only_correct": 48,
+      "b_only_correct": 93,
+      "both_correct": 1794,
+      "both_wrong": 65
+    },
+    {
+      "a": "B01",
+      "b": "B03",
+      "a_only_correct": 39,
+      "b_only_correct": 121,
+      "both_correct": 1803,
+      "both_wrong": 37
+    },
+    {
+      "a": "B02",
+      "b": "B03",
+      "a_only_correct": 42,
+      "b_only_correct": 79,
+      "both_correct": 1845,
+      "both_wrong": 34
+    }
+  ]
+}

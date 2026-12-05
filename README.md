@@ -14,6 +14,8 @@ Cat vs. Dog Classification: CNN and Vision Transformer Benchmark
 
 第一阶段交付范围、补充问题处理和本地清理状态见 [第一阶段验收报告](docs/PHASE1_ACCEPTANCE.md)。后续训练在服务器执行，本地以源码、配置、文档和轻量证据为主。
 
+**第二阶段 B01–B03 已完成**：三模型完整训练集、统一 10 epochs 的正式基线验证结果为 VGG11 92.10%、ResNet18 94.35%、ViT-Small/16 96.20%。完整指标、曲线和过拟合分析见 [Baseline 实验报告](docs/BASELINE_REPORT.md)。本阶段没有执行调参或独立测试。
+
 ## 固定实验协议
 
 | 项目 | 约定 |

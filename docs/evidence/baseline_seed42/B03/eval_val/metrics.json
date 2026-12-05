@@ -1,0 +1,44 @@
+{
+  "accuracy": 0.962,
+  "macro_f1": 0.961999847999392,
+  "confusion_matrix": [
+    [
+      964,
+      36
+    ],
+    [
+      40,
+      960
+    ]
+  ],
+  "per_class": [
+    {
+      "class": "cat",
+      "precision": 0.9601593625498008,
+      "recall": 0.964,
+      "f1": 0.9620758483033932,
+      "support": 1000
+    },
+    {
+      "class": "dog",
+      "precision": 0.963855421686747,
+      "recall": 0.96,
+      "f1": 0.9619238476953907,
+      "support": 1000
+    }
+  ],
+  "sample_count": 2000,
+  "loss": 0.14550381839275361,
+  "seconds": 2.5653341747820377,
+  "split": "val",
+  "experiment_id": "B03",
+  "model": "vit_small",
+  "seed": 42,
+  "config_fingerprint": "e0c95be7aa40ccb100c2276a2db3db42e9ae4aae97c7f4475cc15af1ab1981e3",
+  "checkpoint_sha256": "6c07d68b574c0219ee54f90abc58d1f26fd7e24fb5ae21df5513191f77e19898",
+  "split_sha256": "c7a9d1dce2b836a300d6382d0d5cd6be86cfb22ef15d612ec167f7ea2f43913e",
+  "device": "cuda",
+  "forward_ms_batch1_fp32": 2.9080137610435486,
+  "latency_protocol": "3 warmups + 10 forwards, batch=1, fp32, excludes loading/preprocessing",
+  "synthetic": false
+}

@@ -1,0 +1,93 @@
+{
+  "status": "completed",
+  "experiment_id": "B03",
+  "model": "vit_small",
+  "seed": 42,
+  "stage": "screening",
+  "synthetic": false,
+  "eligible_for_tuning_count": false,
+  "config": {
+    "experiment_id": "B03",
+    "model": "vit_small",
+    "baseline": "",
+    "purpose": "Pretrained full-parameter baseline",
+    "seed": 42,
+    "split_seed": 42,
+    "data_root": "data",
+    "split_file": "data/splits/cifar10_catdog_seed42.json",
+    "output_root": "outputs",
+    "pretrained": true,
+    "epochs": 10,
+    "batch_size": 32,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.01,
+    "optimizer": "adamw",
+    "momentum": 0.9,
+    "scheduler": "cosine",
+    "warmup_ratio": 0.05,
+    "augmentation": "flip",
+    "image_size": 224,
+    "amp": true,
+    "num_workers": 4,
+    "device": "cuda",
+    "deterministic": true,
+    "train_fraction": 1.0,
+    "profile": true,
+    "stage": "screening",
+    "synthetic": false
+  },
+  "config_fingerprint": "e0c95be7aa40ccb100c2276a2db3db42e9ae4aae97c7f4475cc15af1ab1981e3",
+  "split_sha256": "c7a9d1dce2b836a300d6382d0d5cd6be86cfb22ef15d612ec167f7ea2f43913e",
+  "best_epoch": 9,
+  "best_val": {
+    "accuracy": 0.962,
+    "macro_f1": 0.961999847999392,
+    "confusion_matrix": [
+      [
+        964,
+        36
+      ],
+      [
+        40,
+        960
+      ]
+    ],
+    "per_class": [
+      {
+        "class": "cat",
+        "precision": 0.9601593625498008,
+        "recall": 0.964,
+        "f1": 0.9620758483033932,
+        "support": 1000
+      },
+      {
+        "class": "dog",
+        "precision": 0.963855421686747,
+        "recall": 0.96,
+        "f1": 0.9619238476953907,
+        "support": 1000
+      }
+    ],
+    "sample_count": 2000,
+    "loss": 0.14550381839275361
+  },
+  "epochs_completed": 10,
+  "train_samples": 8000,
+  "val_samples": 2000,
+  "training_seconds": 139.1364176683128,
+  "peak_cuda_bytes": 1534976000,
+  "complexity": {
+    "parameters": 21666434,
+    "trainable_parameters": 21666434,
+    "macs": 4607955072,
+    "flops_2x_macs": 9215910144,
+    "unsupported_ops": {
+      "aten::add": 25,
+      "aten::mul": 12,
+      "aten::softmax": 12,
+      "aten::gelu": 12
+    },
+    "profile_status": "fvcore_one_multiply_add_counts_as_one"
+  },
+  "checkpoint": "outputs/B03/seed42/best.pt"
+}
