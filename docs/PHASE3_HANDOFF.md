@@ -24,11 +24,11 @@
 | --- | --- | --- |
 | 组员 A | VGG11，V01–V04 | 4 个配置 Review、4 份实验分析、模型模块小结、原理与错分案例说明 |
 | 组员 B | ResNet18，R01–R04 | 同上，解释残差结构及验证平台与参数敏感性 |
-| 项目负责人 | ViT-Small，T01–T04；公共协议、服务器队列和整合 | 4 份分析、ViT 小结、队列日志、12 组汇总、三模型优选依据与后续优化建议 |
-| 组员 C | PPT、模型原理和图表整合 | 使用 [PPT 提纲](templates/PRESENTATION_OUTLINE.md)；整理三模型结构、真实曲线/比较表、每项结论的实验编号 |
-| 组员 D | Word 报告、预测 Demo、AI Studio 材料 | 使用 [交付清单](templates/REPORT_DEMO_SUBMISSION.md)；报告初稿、离线 Demo 操作说明、平台验证与提交清单 |
+| 组员 C | ViT-Small，T01–T04 | 4 个配置 Review、4 份实验分析、ViT 模块小结、原理与错分案例说明 |
+| 组员 D | PPT、模型原理与图表整合；Word 报告、预测 Demo、AI Studio 材料 | 使用 [PPT 提纲](templates/PRESENTATION_OUTLINE.md) 和 [交付清单](templates/REPORT_DEMO_SUBMISSION.md)；交付演示文稿/讲稿、图表来源、报告初稿、Demo 说明、平台验证与提交清单 |
+| 项目负责人 | 公共协议、配置 Review、服务器队列、结果整合及后续整体优化 | 队列日志、12 组汇总、三模型优选依据；下一阶段的整体优化方案与验证由负责人开展 |
 
-角色不是系统账号，SSH 凭据私下交接，不写入配置、PR 或截图。C/D 现在即可整理 Baseline 和材料框架，不填写尚不存在的调参成绩。
+角色不是系统账号，SSH 凭据私下交接，不写入配置、PR 或截图。A/B/C 各自提供模型原理、曲线和分析给 D；D 整理展示材料，不代替模型负责人解释实验。D 现在即可整理 Baseline 和材料框架，不填写尚不存在的调参成绩。整体优化仍是下一阶段，本次不执行。
 
 ## 12 组配置与唯一变化
 
@@ -84,7 +84,7 @@ Review 前仅执行无训练检查：
 export PYTHON_BIN=/root/.venvs/catdog/bin/python
 $PYTHON_BIN project.py check --config-dir configs/phase3
 $PYTHON_BIN project.py suite --config-dir configs/phase3 --dry-run
-# 只看自己的四组计划，例如 A；B 改为 R01 R02 R03 R04，负责人改为 T01 T02 T03 T04
+# 只看自己的四组计划，例如 A；B 改为 R01 R02 R03 R04，C 改为 T01 T02 T03 T04
 $PYTHON_BIN project.py suite --config-dir configs/phase3 --ids V01 V02 V03 V04 --dry-run
 ```
 
@@ -92,7 +92,7 @@ $PYTHON_BIN project.py suite --config-dir configs/phase3 --ids V01 V02 V03 V04 -
 
 ```bash
 export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 HF_HUB_OFFLINE=1
-# A 的四组；B/负责人替换 ID 即可
+# A 的四组；B/C 替换 ID 即可
 bash scripts/start_queue.sh --config-dir configs/phase3 --ids V01 V02 V03 V04 --device cuda --resume --retries 1 --keep-going
 # 或由负责人一次顺序运行全部 12 组；与上面选择一种，勿同时启动
 bash scripts/start_queue.sh --config-dir configs/phase3 --device cuda --resume --retries 1 --keep-going
@@ -107,9 +107,9 @@ $PYTHON_BIN project.py train --config configs/phase3/V01_vgg11.yaml --device cud
 
 ## GitHub 协作
 
-从更新后的 main 建分支：`phase3/vgg-a`、`phase3/resnet-b`、`phase3/vit-owner`、`docs/ppt-c`、`docs/report-demo-d`。每人仅修改自己的配置和 `docs/analysis/<模型>/` 或相应材料目录，复制模板后填写；不要同时改 README、base.yaml、公共汇总 CSV 和训练核心。通过 PR 提交，负责人 Review 单因素、假设、无敏感文件及 CI 后合并。
+从更新后的 main 建分支：A 用 `phase3/vgg-a`，B 用 `phase3/resnet-b`，C 用 `phase3/vit-c`，D 用 `docs/deliverables-d`；负责人负责公共 Review 和后续优化分支。每人仅修改自己的配置和 `docs/analysis/<模型>/` 或相应材料目录，复制模板后填写；不要同时改 README、base.yaml、公共汇总 CSV 和训练核心。通过 PR 提交，负责人 Review 单因素、假设、无敏感文件及 CI 后合并。
 
-配置 PR 与结果 PR 分开。服务器启动前固定一个已 Review 的 commit，运行期间不 pull 或修改配置。结果 PR 附实验 ID、commit、验证指标、曲线、错误案例和是否保留的理由。不要提交 `.venv`、data、outputs 整目录或权重，逐个选择轻量文件；SSH 文件已忽略。负责人统一生成比较表，C/D 从固定版本取图，避免不同报告使用不同成绩。
+配置 PR 与结果 PR 分开。服务器启动前固定一个已 Review 的 commit，运行期间不 pull 或修改配置。结果 PR 附实验 ID、commit、验证指标、曲线、错误案例和是否保留的理由。不要提交 `.venv`、data、outputs 整目录或权重，逐个选择轻量文件；SSH 文件已忽略。负责人统一生成比较表，D 从固定版本取图，避免不同报告使用不同成绩。
 
 ## 后续选优与分析
 

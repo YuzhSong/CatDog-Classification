@@ -43,7 +43,7 @@ def specification():
             "T",
             "vit_small",
             "B03",
-            "项目负责人",
+            "组员C",
             ("learning_rate", "learning_rate", "weight_decay", "augmentation"),
         ),
     ):

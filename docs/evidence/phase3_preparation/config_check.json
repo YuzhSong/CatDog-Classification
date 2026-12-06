@@ -53,7 +53,7 @@
     {
       "id": "T01",
       "baseline": "B03",
-      "owner_role": "项目负责人",
+      "owner_role": "组员C",
       "changes": {
         "learning_rate": {
           "from": 0.0001,
@@ -65,7 +65,7 @@
     {
       "id": "T02",
       "baseline": "B03",
-      "owner_role": "项目负责人",
+      "owner_role": "组员C",
       "changes": {
         "learning_rate": {
           "from": 0.0001,
@@ -77,7 +77,7 @@
     {
       "id": "T03",
       "baseline": "B03",
-      "owner_role": "项目负责人",
+      "owner_role": "组员C",
       "changes": {
         "weight_decay": {
           "from": 0.01,
@@ -89,7 +89,7 @@
     {
       "id": "T04",
       "baseline": "B03",
-      "owner_role": "项目负责人",
+      "owner_role": "组员C",
       "changes": {
         "augmentation": {
           "from": "flip",

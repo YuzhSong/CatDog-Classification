@@ -1,5 +1,7 @@
 # 组员 D：Word、预测 Demo 与 AI Studio 材料模板
 
+D 同时负责 PPT、模型原理介绍和图表整合，见 [PPT 提纲](PRESENTATION_OUTLINE.md)。向 A/B/C 收集三个模型的材料，整体优化由项目负责人负责，不由 D 或三位模型负责人自动开展。
+
 ## Word 草稿
 
 沿用 `docs/REPORT_OUTLINE.md`：问题与数据、三模型原理、统一训练协议、Baseline、12 组调参设计、真实结果分析（待填）、局限与参考文献。收集三位模型负责人的四份实验分析，最终人员分工按真实交付填写。报告中所有表格注明验证集/测试集、seed、实验编号和 commit。

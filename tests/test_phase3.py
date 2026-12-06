@@ -21,6 +21,7 @@ def test_phase3_plan_values_and_roles():
     assert by_id["R03"].weight_decay == 0
     for identity in ("V03", "R04", "T04"):
         assert by_id[identity].augmentation == "color_jitter"
+    assert all(by_id[f"T{i:02}"].owner_role == "组员C" for i in range(1, 5))
 
 
 def test_yaml_scientific_string_has_actionable_error():
