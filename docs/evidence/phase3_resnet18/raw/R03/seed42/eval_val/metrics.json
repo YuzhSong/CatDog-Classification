@@ -1,0 +1,44 @@
+{
+  "accuracy": 0.94,
+  "macro_f1": 0.9399978399222373,
+  "confusion_matrix": [
+    [
+      946,
+      54
+    ],
+    [
+      66,
+      934
+    ]
+  ],
+  "per_class": [
+    {
+      "class": "cat",
+      "precision": 0.9347826086956522,
+      "recall": 0.946,
+      "f1": 0.9403578528827038,
+      "support": 1000
+    },
+    {
+      "class": "dog",
+      "precision": 0.9453441295546559,
+      "recall": 0.934,
+      "f1": 0.9396378269617707,
+      "support": 1000
+    }
+  ],
+  "sample_count": 2000,
+  "loss": 0.19380115848779678,
+  "seconds": 13.955737311393023,
+  "split": "val",
+  "experiment_id": "R03",
+  "model": "resnet18",
+  "seed": 42,
+  "config_fingerprint": "0e576b25507b105b79429097213d7e4a0f0844a12d2002066b81a29f3df10c42",
+  "checkpoint_sha256": "3dafa48056b872c4188d4a3607c94ae25184043bd595e2d82a37490062fa6830",
+  "split_sha256": "c7a9d1dce2b836a300d6382d0d5cd6be86cfb22ef15d612ec167f7ea2f43913e",
+  "device": "cuda",
+  "forward_ms_batch1_fp32": 1.5377320349216461,
+  "latency_protocol": "3 warmups + 10 forwards, batch=1, fp32, excludes loading/preprocessing",
+  "synthetic": false
+}
