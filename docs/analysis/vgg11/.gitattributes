@@ -1,0 +1,2 @@
+# Preserve server evidence bytes so source_hashes.json remains verifiable after checkout.
+evidence/** -text whitespace=cr-at-eol

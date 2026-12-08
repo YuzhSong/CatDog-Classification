@@ -1,0 +1,19 @@
+{
+  "ids": [
+    "V01",
+    "V02",
+    "V03",
+    "V04"
+  ],
+  "owner": "严晨越",
+  "started_utc": "2026-12-08T05:33:32.800833+00:00",
+  "commit": "8cb3bf1a923ecc806d932fa9e04e9a1c34558604",
+  "queue_pid": "1814",
+  "queue_log": "outputs/queue/20261208-133332.log",
+  "epochs": 10,
+  "seed": 42,
+  "split_sha256": "c7a9d1dce2b836a300d6382d0d5cd6be86cfb22ef15d612ec167f7ea2f43913e",
+  "test_set_used": false,
+  "finished_utc": "2026-12-08T05:46:08.238698+00:00",
+  "status": "completed_and_revalidated"
+}

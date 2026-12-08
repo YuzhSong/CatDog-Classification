@@ -1,0 +1,12 @@
+[
+  {
+    "path": "/root/CatDog-Classification/outputs/phase3/V04/seed42/best.pt",
+    "bytes": 515107924,
+    "sha256": "d64313529739f50146ea1310ec85c2d179f42ab9abd04b56c23f3fb01fa6e481"
+  },
+  {
+    "path": "/root/CatDog-Classification/outputs/phase3/V04/seed42/last.pt",
+    "bytes": 1545344005,
+    "sha256": "7c43a70f62370572f25eab094568f6854b8aba246160106ed3b0e6664e77b8dd"
+  }
+]
