@@ -1,0 +1,42 @@
+[
+  {
+    "id": "V01",
+    "status": "passed",
+    "best_epoch": 10,
+    "val_accuracy": 0.932,
+    "val_loss": 0.2688900309205055,
+    "macro_f1": 0.932,
+    "epochs": 10,
+    "test_set_used": false
+  },
+  {
+    "id": "V02",
+    "status": "passed",
+    "best_epoch": 8,
+    "val_accuracy": 0.9165,
+    "val_loss": 0.33041242957115174,
+    "macro_f1": 0.9164989771124696,
+    "epochs": 10,
+    "test_set_used": false
+  },
+  {
+    "id": "V03",
+    "status": "passed",
+    "best_epoch": 6,
+    "val_accuracy": 0.9275,
+    "val_loss": 0.23765507602691652,
+    "macro_f1": 0.9274985318452699,
+    "epochs": 10,
+    "test_set_used": false
+  },
+  {
+    "id": "V04",
+    "status": "passed",
+    "best_epoch": 9,
+    "val_accuracy": 0.928,
+    "val_loss": 0.3139209606051445,
+    "macro_f1": 0.927999927999928,
+    "epochs": 10,
+    "test_set_used": false
+  }
+]
