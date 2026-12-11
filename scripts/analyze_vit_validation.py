@@ -6,7 +6,6 @@ import csv
 import json
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
 ANALYSIS = ROOT / "docs" / "analysis" / "vit_small"
 TABLES = ANALYSIS / "tables"
@@ -99,8 +98,7 @@ def curve_metrics(history: list[dict[str, str]]) -> dict[str, float | int]:
 
 def main() -> None:
     predictions = {
-        run_id: load_csv(path / "best_val_predictions.csv")
-        for run_id, path in RUNS.items()
+        run_id: load_csv(path / "best_val_predictions.csv") for run_id, path in RUNS.items()
     }
     histories = {run_id: load_csv(path / "history.csv") for run_id, path in RUNS.items()}
     results = {
@@ -115,7 +113,9 @@ def main() -> None:
         metrics = probability_metrics(rows)
         calibration_rows.append({"experiment_id": run_id, **metrics})
         for label, name in ((0, "cat"), (1, "dog")):
-            class_rows.append({"experiment_id": run_id, "class": name, **class_metrics(rows, label)})
+            class_rows.append(
+                {"experiment_id": run_id, "class": name, **class_metrics(rows, label)}
+            )
         best = results[run_id]["best_val"]
         curve_rows.append(
             {
@@ -130,7 +130,13 @@ def main() -> None:
     write_csv(
         TABLES / "calibration_comparison.csv",
         calibration_rows,
-        ["experiment_id", "ece10", "brier_binary", "mean_error_confidence", "mean_correct_confidence"],
+        [
+            "experiment_id",
+            "ece10",
+            "brier_binary",
+            "mean_error_confidence",
+            "mean_correct_confidence",
+        ],
     )
     write_csv(
         TABLES / "per_class_comparison.csv",
@@ -184,7 +190,10 @@ def main() -> None:
             )
     write_csv(
         TABLES / "error_case_candidates.csv",
-        sorted(error_rows, key=lambda row: (row["experiment_id"], row["status"], -row["candidate_confidence"])),
+        sorted(
+            error_rows,
+            key=lambda row: (row["experiment_id"], row["status"], -row["candidate_confidence"]),
+        ),
         [
             "experiment_id",
             "index",

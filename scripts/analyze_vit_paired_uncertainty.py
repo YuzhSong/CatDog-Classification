@@ -7,7 +7,6 @@ import math
 import random
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
 ANALYSIS = ROOT / "docs" / "analysis" / "vit_small"
 BASELINE = ROOT / "docs" / "evidence" / "baseline_seed42" / "B03" / "best_val_predictions.csv"

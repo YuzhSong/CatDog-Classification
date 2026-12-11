@@ -7,7 +7,6 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 
-
 ROOT = Path(__file__).resolve().parents[1]
 ANALYSIS_ROOT = ROOT / "docs" / "analysis" / "vit_small"
 HISTORIES = {
@@ -24,10 +23,7 @@ VALIDATION_COMPARISON_PATH = ANALYSIS_ROOT / "figures" / "comparison_validation_
 
 def load_history(path: Path) -> list[dict[str, float]]:
     with path.open(encoding="utf-8", newline="") as handle:
-        return [
-            {key: float(value) for key, value in row.items()}
-            for row in csv.DictReader(handle)
-        ]
+        return [{key: float(value) for key, value in row.items()} for row in csv.DictReader(handle)]
 
 
 def axis_limits(histories: dict[str, list[dict[str, float]]]) -> dict[str, tuple[float, float]]:
@@ -43,11 +39,7 @@ def axis_limits(histories: dict[str, list[dict[str, float]]]) -> dict[str, tuple
         for row in history
         for key in ("val_accuracy", "val_macro_f1")
     ]
-    learning_rates = [
-        row["learning_rate"]
-        for history in histories.values()
-        for row in history
-    ]
+    learning_rates = [row["learning_rate"] for history in histories.values() for row in history]
     return {
         "loss": (0.0, max(loss_values) * 1.08),
         "score": (min(score_values) - 0.01, 1.0),
@@ -84,9 +76,13 @@ def make_normalized_curve(
     figure, axes = plt.subplots(1, 3, figsize=(15, 4.5))
     axes[0].plot(epochs, [row["train_loss"] for row in history], marker="o", label="train loss")
     axes[0].plot(epochs, [row["val_loss"] for row in history], marker="o", label="validation loss")
-    axes[1].plot(epochs, [row["val_accuracy"] for row in history], marker="o", label="validation accuracy")
+    axes[1].plot(
+        epochs, [row["val_accuracy"] for row in history], marker="o", label="validation accuracy"
+    )
     axes[1].plot(epochs, [row["val_macro_f1"] for row in history], marker="o", label="macro F1")
-    axes[2].plot(epochs, [row["learning_rate"] for row in history], marker="o", label="learning rate")
+    axes[2].plot(
+        epochs, [row["learning_rate"] for row in history], marker="o", label="learning rate"
+    )
     configure_axes(axes, limits)
     for axis in axes:
         axis.legend()
@@ -104,8 +100,12 @@ def make_validation_lr_comparison(
     for experiment_id, history in histories.items():
         epochs = [int(row["epoch"]) for row in history]
         axes[0].plot(epochs, [row["val_loss"] for row in history], marker="o", label=experiment_id)
-        axes[1].plot(epochs, [row["val_accuracy"] for row in history], marker="o", label=experiment_id)
-        axes[2].plot(epochs, [row["learning_rate"] for row in history], marker="o", label=experiment_id)
+        axes[1].plot(
+            epochs, [row["val_accuracy"] for row in history], marker="o", label=experiment_id
+        )
+        axes[2].plot(
+            epochs, [row["learning_rate"] for row in history], marker="o", label=experiment_id
+        )
     configure_axes(axes, limits)
     axes[0].set_title("Validation loss")
     axes[1].set_title("Validation accuracy")
@@ -126,7 +126,7 @@ def make_comparison(histories: dict[str, list[dict[str, float]]]) -> None:
         ("train_loss", "Training loss", "Cross entropy", 1),
         ("train_accuracy", "Training accuracy", "Accuracy (%)", 100),
     )
-    for axis, (field, title, ylabel, multiplier) in zip(axes.flat, panels):
+    for axis, (field, title, ylabel, multiplier) in zip(axes.flat, panels, strict=False):
         for experiment_id, history in histories.items():
             epochs = [int(row["epoch"]) for row in history]
             values = [row[field] * multiplier for row in history]
