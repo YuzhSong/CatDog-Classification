@@ -1,0 +1,12 @@
+{
+  "plan": "phase3",
+  "checked_at": "2026-12-11",
+  "result": "passed",
+  "runs": [
+    {"experiment_id": "T01", "baseline": "B03", "changed_factor": "learning_rate", "from": 0.0001, "to": 0.00003},
+    {"experiment_id": "T02", "baseline": "B03", "changed_factor": "learning_rate", "from": 0.0001, "to": 0.0003},
+    {"experiment_id": "T03", "baseline": "B03", "changed_factor": "weight_decay", "from": 0.01, "to": 0.05},
+    {"experiment_id": "T04", "baseline": "B03", "changed_factor": "augmentation", "from": "flip", "to": "color_jitter"}
+  ],
+  "evidence": "evidence/process/03-phase3-config-check.png"
+}

@@ -1,0 +1,26 @@
+{
+  "owner": "Wang Xiaoyan",
+  "model": "vit_small",
+  "baseline": "B03",
+  "tuning_runs": ["T01", "T02", "T03", "T04"],
+  "completed_tuning_run_count": 4,
+  "protocol": {
+    "seed": 42,
+    "split_seed": 42,
+    "split_sha256": "c7a9d1dce2b836a300d6382d0d5cd6be86cfb22ef15d612ec167f7ea2f43913e",
+    "train_samples": 8000,
+    "validation_samples": 2000,
+    "test_samples": 2000,
+    "test_set_used": false
+  },
+  "selection": {
+    "criterion": "Validation accuracy, then lower validation loss; baseline retained on exact tie",
+    "provisional_validation_choice": "T03",
+    "reason": "Highest validation accuracy: 0.9670"
+  },
+  "limitations": [
+    "Single-seed screening only",
+    "No independent test-set evaluation",
+    "Final model selection requires group-level multi-seed confirmation"
+  ]
+}

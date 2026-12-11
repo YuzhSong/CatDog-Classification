@@ -1,0 +1,18 @@
+{
+  "result": "passed",
+  "experiment_ids": ["T01", "T02", "T03", "T04"],
+  "model": "vit_small",
+  "baseline": "B03",
+  "seed": 42,
+  "split_seed": 42,
+  "epochs": 10,
+  "batch_size": 32,
+  "optimizer": "adamw",
+  "scheduler": "cosine",
+  "evidence": [
+    "process/04-dry-run-t01.png",
+    "process/05-dry-run-t02.png",
+    "process/06-dry-run-t03.png",
+    "process/07-dry-run-t04.png"
+  ]
+}

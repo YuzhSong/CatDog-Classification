@@ -1,0 +1,5 @@
+experiment_id,paired_sample_count,repaired_baseline_errors,new_errors,net_correct_change,accuracy_delta_pp,bootstrap_95ci_lower_pp,bootstrap_95ci_upper_pp,mcnemar_exact_two_sided_p
+T01,2000,40,34,6,0.3,-0.5499999999999999,1.15,0.5613807442989819
+T02,2000,36,63,-27,-1.35,-2.35,-0.4,0.008633586943417947
+T03,2000,40,30,10,0.5,-0.3,1.3,0.2819789217936561
+T04,2000,37,33,4,0.2,-0.6,1.0,0.7202027723528613

@@ -1,0 +1,15 @@
+{
+  "status": "completed",
+  "device": "NVIDIA GeForce RTX 4090",
+  "python": "/root/.venvs/catdog/bin/python",
+  "queue_log": "queue.log",
+  "experiment_ids": ["T01", "T02", "T03", "T04"],
+  "evaluation_split": "val",
+  "test_set_used": false,
+  "output_roots": [
+    "T01",
+    "T02",
+    "T03",
+    "T04"
+  ]
+}

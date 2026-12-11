@@ -1,0 +1,17 @@
+{
+  "server_git_commit": "8cb3bf1a923ecc806d932fa9e04e9a1c34558604",
+  "server_git_status_short": "",
+  "hash_algorithm": "sha256",
+  "files": {
+    "project.py": "9c6e98cf98c4dc9dc2b3d4e5066374661caa3f18d8a8c5e928dc00b1ead79ffc",
+    "configs/phase3/T01_vit_small.yaml": "be4311a892f55931809155b75e13e08cdb4a6f359c08daf7a3637cd329d7a5aa",
+    "configs/phase3/T02_vit_small.yaml": "3393e4320fe94b0381630a191d11a228045f08583e65c723e6dacbb6c07fd9ff",
+    "configs/phase3/T03_vit_small.yaml": "76b9b25f56888323f7c9fe56b1b42cbdf466c9d614e69597da06163e1821b832",
+    "configs/phase3/T04_vit_small.yaml": "63e6b2b23d5a62571764a4f87a4f24adfe6d9b5e7e1e77d2322c2e06e6d7c9fa",
+    "src/catdog/config.py": "0ce22709177bf249aad519d77433f65c64d883d0678a4c54902d50aa5c64febf",
+    "src/catdog/models.py": "c0d40a0b3bfdd64337d0a9ff65d26c0775daadd36b3a04209483ffcd740140d5",
+    "src/catdog/engine.py": "0cf7b6949385d93d1d21289f5d9c7b5f65134eeedc06e9b7cfe0e88129c6c8f5",
+    "src/catdog/evaluate.py": "5acf1de136bde1dea811c6bee7f32ec8c68a706bc761aaae713c0cd0c3e11f1f",
+    "src/catdog/phase3.py": "c01c7f8296aa16626389600f172a7a19c1bb8eb5294fd8ce0429f37a381e3e04"
+  }
+}
