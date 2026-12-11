@@ -1,0 +1,12 @@
+{
+  "owner": "Wang Xiaoyan",
+  "model": "vit_small",
+  "baseline": "B03",
+  "completed_tuning_runs": 4,
+  "ids": ["T01", "T02", "T03", "T04"],
+  "selection_rule": "Validation accuracy, then lower validation loss; baseline retained on exact tie",
+  "best_validation_choice": "T03",
+  "test_set_used": false,
+  "shared_split_sha256": "c7a9d1dce2b836a300d6382d0d5cd6be86cfb22ef15d612ec167f7ea2f43913e",
+  "server_commit": "8cb3bf1a923ecc806d932fa9e04e9a1c34558604"
+}

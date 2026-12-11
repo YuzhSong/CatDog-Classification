@@ -1,0 +1,46 @@
+/root/.venvs/catdog/lib/python3.12/site-packages/torch/autograd/graph.py:823: UserWarning: Flash Attention defaults to a non-deterministic algorithm. To explicitly enable determinism call torch.use_deterministic_algorithms(True, warn_only=False). (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/attention_backward.cu:102.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+T01 epoch 1/10: train_loss=0.2487 val_loss=0.1295 val_acc=0.9470
+T01 epoch 2/10: train_loss=0.0693 val_loss=0.1098 val_acc=0.9580
+T01 epoch 3/10: train_loss=0.0279 val_loss=0.1186 val_acc=0.9575
+T01 epoch 4/10: train_loss=0.0179 val_loss=0.1104 val_acc=0.9635
+T01 epoch 5/10: train_loss=0.0061 val_loss=0.1390 val_acc=0.9570
+T01 epoch 6/10: train_loss=0.0035 val_loss=0.1433 val_acc=0.9590
+T01 epoch 7/10: train_loss=0.0007 val_loss=0.1327 val_acc=0.9635
+T01 epoch 8/10: train_loss=0.0004 val_loss=0.1344 val_acc=0.9650
+T01 epoch 9/10: train_loss=0.0003 val_loss=0.1353 val_acc=0.9645
+T01 epoch 10/10: train_loss=0.0003 val_loss=0.1354 val_acc=0.9645
+T02 epoch 1/10: train_loss=0.3338 val_loss=0.2648 val_acc=0.8915
+T02 epoch 2/10: train_loss=0.2792 val_loss=0.3012 val_acc=0.8790
+T02 epoch 3/10: train_loss=0.2122 val_loss=0.2431 val_acc=0.9040
+T02 epoch 4/10: train_loss=0.1615 val_loss=0.3223 val_acc=0.8640
+T02 epoch 5/10: train_loss=0.1065 val_loss=0.2288 val_acc=0.9140
+T02 epoch 6/10: train_loss=0.0561 val_loss=0.2282 val_acc=0.9250
+T02 epoch 7/10: train_loss=0.0201 val_loss=0.1836 val_acc=0.9420
+T02 epoch 8/10: train_loss=0.0058 val_loss=0.2110 val_acc=0.9470
+T02 epoch 9/10: train_loss=0.0015 val_loss=0.2104 val_acc=0.9480
+T02 epoch 10/10: train_loss=0.0012 val_loss=0.2116 val_acc=0.9485
+T03 epoch 1/10: train_loss=0.2561 val_loss=0.1768 val_acc=0.9315
+T03 epoch 2/10: train_loss=0.1267 val_loss=0.2394 val_acc=0.9025
+T03 epoch 3/10: train_loss=0.0706 val_loss=0.3157 val_acc=0.9100
+T03 epoch 4/10: train_loss=0.0453 val_loss=0.1300 val_acc=0.9510
+T03 epoch 5/10: train_loss=0.0239 val_loss=0.1937 val_acc=0.9450
+T03 epoch 6/10: train_loss=0.0123 val_loss=0.1538 val_acc=0.9585
+T03 epoch 7/10: train_loss=0.0036 val_loss=0.1311 val_acc=0.9640
+T03 epoch 8/10: train_loss=0.0005 val_loss=0.1294 val_acc=0.9655
+T03 epoch 9/10: train_loss=0.0006 val_loss=0.1294 val_acc=0.9670
+T03 epoch 10/10: train_loss=0.0003 val_loss=0.1296 val_acc=0.9670
+T04 epoch 1/10: train_loss=0.2529 val_loss=0.1622 val_acc=0.9320
+T04 epoch 2/10: train_loss=0.1287 val_loss=0.2819 val_acc=0.8940
+T04 epoch 3/10: train_loss=0.0789 val_loss=0.1430 val_acc=0.9450
+T04 epoch 4/10: train_loss=0.0484 val_loss=0.1609 val_acc=0.9470
+T04 epoch 5/10: train_loss=0.0150 val_loss=0.1631 val_acc=0.9530
+T04 epoch 6/10: train_loss=0.0240 val_loss=0.1495 val_acc=0.9490
+T04 epoch 7/10: train_loss=0.0052 val_loss=0.1223 val_acc=0.9625
+T04 epoch 8/10: train_loss=0.0009 val_loss=0.1256 val_acc=0.9610
+T04 epoch 9/10: train_loss=0.0004 val_loss=0.1261 val_acc=0.9635
+T04 epoch 10/10: train_loss=0.0006 val_loss=0.1262 val_acc=0.9640
+{
+  "runs_requested": 4,
+  "failed": []
+}

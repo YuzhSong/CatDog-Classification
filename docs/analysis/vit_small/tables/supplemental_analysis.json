@@ -1,0 +1,24 @@
+{
+  "calibration_metric_definition": {
+    "ece10": "Expected calibration error with 10 equal-width confidence bins.",
+    "brier_binary": "Mean squared error between p_dog and the binary dog target."
+  },
+  "persistent_errors_all_five_runs": [
+    5108,
+    13680,
+    16035,
+    18277,
+    21347,
+    21962,
+    27383,
+    28839,
+    29038,
+    29818,
+    32555,
+    33707,
+    37366,
+    40114,
+    40467
+  ],
+  "persistent_error_count_all_five_runs": 15
+}

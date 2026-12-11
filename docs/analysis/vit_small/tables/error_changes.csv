@@ -1,0 +1,5 @@
+experiment_id,baseline_errors,candidate_errors,repaired_baseline_errors,new_errors,persistent_errors,both_correct
+T01,76,70,40,34,36,1890
+T02,76,103,36,63,40,1861
+T03,76,66,40,30,36,1894
+T04,76,72,37,33,39,1891

@@ -1,0 +1,12 @@
+{
+  "complete": true,
+  "test_set_used": false,
+  "criterion": "Validation accuracy, then lower validation loss; baseline retained on exact tie",
+  "completed": 12,
+  "planned": 12,
+  "provisional_validation_choices": {
+    "resnet18": "R02",
+    "vit_small": "T03",
+    "vgg11": "V01"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "status": "completed",
+  "experiment_id": "T02",
+  "model": "vit_small",
+  "seed": 42,
+  "stage": "screening",
+  "synthetic": false,
+  "eligible_for_tuning_count": true,
+  "config": {
+    "experiment_id": "T02",
+    "model": "vit_small",
+    "baseline": "B03",
+    "purpose": "单因素调参：较高学习率对Transformer微调稳定性有何影响",
+    "plan": "phase3",
+    "owner_role": "组员C",
+    "hypothesis": "较高学习率对Transformer微调稳定性有何影响",
+    "changed_factor": "learning_rate",
+    "seed": 42,
+    "split_seed": 42,
+    "data_root": "data",
+    "split_file": "data/splits/cifar10_catdog_seed42.json",
+    "output_root": "outputs/phase3",
+    "pretrained": true,
+    "epochs": 10,
+    "batch_size": 32,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.01,
+    "optimizer": "adamw",
+    "momentum": 0.9,
+    "scheduler": "cosine",
+    "warmup_ratio": 0.05,
+    "augmentation": "flip",
+    "image_size": 224,
+    "amp": true,
+    "num_workers": 4,
+    "device": "cuda",
+    "deterministic": true,
+    "train_fraction": 1.0,
+    "profile": true,
+    "stage": "screening",
+    "synthetic": false
+  },
+  "config_fingerprint": "2997c03a8ac02e77846d73c449c47c6235d3d7d0965402ae450b620f29e28590",
+  "split_sha256": "c7a9d1dce2b836a300d6382d0d5cd6be86cfb22ef15d612ec167f7ea2f43913e",
+  "best_epoch": 10,
+  "best_val": {
+    "accuracy": 0.9485,
+    "macro_f1": 0.9484971029620416,
+    "confusion_matrix": [
+      [
+        941,
+        59
+      ],
+      [
+        44,
+        956
+      ]
+    ],
+    "per_class": [
+      {
+        "class": "cat",
+        "precision": 0.9553299492385787,
+        "recall": 0.941,
+        "f1": 0.9481108312342569,
+        "support": 1000
+      },
+      {
+        "class": "dog",
+        "precision": 0.941871921182266,
+        "recall": 0.956,
+        "f1": 0.9488833746898263,
+        "support": 1000
+      }
+    ],
+    "sample_count": 2000,
+    "loss": 0.2116088085770607
+  },
+  "epochs_completed": 10,
+  "train_samples": 8000,
+  "val_samples": 2000,
+  "training_seconds": 137.44492872431874,
+  "peak_cuda_bytes": 1801462784,
+  "complexity": {
+    "parameters": 21666434,
+    "trainable_parameters": 21666434,
+    "macs": 4607955072,
+    "flops_2x_macs": 9215910144,
+    "unsupported_ops": {
+      "aten::add": 25,
+      "aten::mul": 12,
+      "aten::softmax": 12,
+      "aten::gelu": 12
+    },
+    "profile_status": "fvcore_one_multiply_add_counts_as_one"
+  },
+  "checkpoint": "outputs/phase3/T02/seed42/best.pt"
+}
