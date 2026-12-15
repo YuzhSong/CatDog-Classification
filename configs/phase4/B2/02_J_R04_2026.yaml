@@ -1,0 +1,12 @@
+extends: ../../phase3/R04_resnet18.yaml
+experiment_id: J_R04_2026
+baseline: R04
+seed: 2026
+plan: phase4
+stage: improvement
+output_root: outputs/phase4
+device: cuda
+owner_role: lead
+purpose: B2
+hypothesis: ''
+changed_factor: seed

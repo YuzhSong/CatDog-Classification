@@ -1,0 +1,97 @@
+{
+  "status": "completed",
+  "experiment_id": "A_B03_123",
+  "model": "vit_small",
+  "seed": 123,
+  "stage": "improvement",
+  "synthetic": false,
+  "eligible_for_tuning_count": false,
+  "config": {
+    "experiment_id": "A_B03_123",
+    "model": "vit_small",
+    "baseline": "B03",
+    "purpose": "A",
+    "plan": "phase4",
+    "owner_role": "lead",
+    "hypothesis": "",
+    "changed_factor": "seed",
+    "seed": 123,
+    "split_seed": 42,
+    "data_root": "data",
+    "split_file": "data/splits/cifar10_catdog_seed42.json",
+    "output_root": "outputs/phase4",
+    "pretrained": true,
+    "epochs": 10,
+    "batch_size": 32,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.01,
+    "optimizer": "adamw",
+    "momentum": 0.9,
+    "scheduler": "cosine",
+    "warmup_ratio": 0.05,
+    "augmentation": "flip",
+    "image_size": 224,
+    "amp": true,
+    "num_workers": 4,
+    "device": "cuda",
+    "deterministic": true,
+    "train_fraction": 1.0,
+    "profile": true,
+    "stage": "improvement",
+    "synthetic": false
+  },
+  "config_fingerprint": "32a489c0bf5896cd1d4b183c975740cb2c6f6eb1b79c3b95ce224818d1b6fe45",
+  "split_sha256": "c7a9d1dce2b836a300d6382d0d5cd6be86cfb22ef15d612ec167f7ea2f43913e",
+  "best_epoch": 9,
+  "best_val": {
+    "accuracy": 0.961,
+    "macro_f1": 0.9609975038402457,
+    "confusion_matrix": [
+      [
+        953,
+        47
+      ],
+      [
+        31,
+        969
+      ]
+    ],
+    "per_class": [
+      {
+        "class": "cat",
+        "precision": 0.9684959349593496,
+        "recall": 0.953,
+        "f1": 0.9606854838709677,
+        "support": 1000
+      },
+      {
+        "class": "dog",
+        "precision": 0.9537401574803149,
+        "recall": 0.969,
+        "f1": 0.9613095238095237,
+        "support": 1000
+      }
+    ],
+    "sample_count": 2000,
+    "loss": 0.1363715953230858
+  },
+  "epochs_completed": 10,
+  "train_samples": 8000,
+  "val_samples": 2000,
+  "training_seconds": 122.3570397272706,
+  "peak_cuda_bytes": 1534976000,
+  "complexity": {
+    "parameters": 21666434,
+    "trainable_parameters": 21666434,
+    "macs": 4607955072,
+    "flops_2x_macs": 9215910144,
+    "unsupported_ops": {
+      "aten::add": 25,
+      "aten::mul": 12,
+      "aten::softmax": 12,
+      "aten::gelu": 12
+    },
+    "profile_status": "fvcore_one_multiply_add_counts_as_one"
+  },
+  "checkpoint": "outputs/phase4/A_B03_123/seed123/best.pt"
+}

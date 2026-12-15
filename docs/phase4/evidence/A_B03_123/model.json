@@ -1,0 +1,36 @@
+{
+  "preprocessing": {
+    "architecture": "vit_small_patch16_224.augreg_in1k",
+    "weights": "vit_small_patch16_224.augreg_in1k",
+    "url": "https://huggingface.co/timm/vit_small_patch16_224.augreg_in1k",
+    "mean": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "std": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "interpolation": "bicubic",
+    "resize_size": 248,
+    "pretrained_loaded": true,
+    "pretraining_data": "ImageNet-1k",
+    "image_size": 224,
+    "fine_tuning": "all_parameters"
+  },
+  "complexity": {
+    "parameters": 21666434,
+    "trainable_parameters": 21666434,
+    "macs": 4607955072,
+    "flops_2x_macs": 9215910144,
+    "unsupported_ops": {
+      "aten::add": 25,
+      "aten::mul": 12,
+      "aten::softmax": 12,
+      "aten::gelu": 12
+    },
+    "profile_status": "fvcore_one_multiply_add_counts_as_one"
+  }
+}

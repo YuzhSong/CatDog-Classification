@@ -30,6 +30,8 @@ class Config:
     epochs: int = 10
     batch_size: int = 32
     learning_rate: float = 1e-4
+    head_lr: float | None = None
+    label_smoothing: float = 0.0
     weight_decay: float = 0.01
     optimizer: str = "adamw"
     momentum: float = 0.9
@@ -47,6 +49,12 @@ class Config:
     synthetic: bool = False
 
     def validate(self) -> Config:
+        if self.head_lr is not None and (
+            type(self.head_lr) not in (int, float) or not 0 < self.head_lr < float("inf")
+        ):
+            raise ValueError("Invalid head_lr")
+        if type(self.label_smoothing) not in (int, float) or not 0 <= self.label_smoothing < 1:
+            raise ValueError("Invalid label_smoothing")
         for key in ("learning_rate", "weight_decay", "warmup_ratio", "train_fraction"):
             if type(getattr(self, key)) not in (int, float):
                 raise ValueError(f"{key} must be numeric; use decimals such as 0.00003 in YAML")
@@ -79,6 +87,10 @@ class Config:
     def fingerprint(self) -> str:
         # Execution location/device can change when moving a run to another machine.
         data = self.to_dict()
+        if self.head_lr is None:
+            data.pop("head_lr")
+        if not self.label_smoothing:
+            data.pop("label_smoothing")
         # New descriptive metadata must not invalidate historical checkpoints.
         for key in ("plan", "owner_role", "hypothesis", "changed_factor"):
             data.pop(key)

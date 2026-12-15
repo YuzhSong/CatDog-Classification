@@ -1,0 +1,22 @@
+{
+  "checkpoint": "outputs/phase4/A_T03_123/seed123/best.pt",
+  "sha256": "a9bf4ffb724d05ddd5339ab4add986dc76f847a629ac9f3681cfd75f48c4f884",
+  "bytes": 86725890,
+  "epoch": 8,
+  "source": {
+    "__init__.py": "4f720482aedfa598d8e53ff20e1a6d41832f6dd9ae0625fa190884b574c90b17",
+    "__main__.py": "5cd92be6204e5e56264b4308ec22867db8a9becd048e7bf30ad978d5157e8b55",
+    "cli.py": "3d3c83361a6dbaf5d8953ac032d6788dcde1f97b50ac924d27f669db07ecdd5f",
+    "config.py": "0ce22709177bf249aad519d77433f65c64d883d0678a4c54902d50aa5c64febf",
+    "data.py": "20085f92f3d8a0e91898955c536152e47efba15ad41bf22eff2762e05b6381da",
+    "engine.py": "0cf7b6949385d93d1d21289f5d9c7b5f65134eeedc06e9b7cfe0e88129c6c8f5",
+    "evaluate.py": "5acf1de136bde1dea811c6bee7f32ec8c68a706bc761aaae713c0cd0c3e11f1f",
+    "experiments.py": "cbffe01c20f360daff555376b33aaae31a9c6c310c4c514c5aa796f8efe1e524",
+    "io.py": "e2ef468364d478b85f0229a9a13b1c867682eb75940007c91edf347fff5ed54e",
+    "metrics.py": "93d383b015d9e29a93efe18f721477e94255cfb4b3d4d49acb156d5197c37235",
+    "models.py": "c0d40a0b3bfdd64337d0a9ff65d26c0775daadd36b3a04209483ffcd740140d5",
+    "phase3.py": "c01c7f8296aa16626389600f172a7a19c1bb8eb5294fd8ce0429f37a381e3e04",
+    "queue.py": "0875384b374bc496c3ca4b5ec5f872d3d3b20ff2d4a6f0893d12c54deff3dbed",
+    "timing.py": "d85efcf34238387fa3eec0f3bc173e72420320c7fc5edee1e14e098f06f8447a"
+  }
+}

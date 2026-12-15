@@ -1,0 +1,13 @@
+extends: ../../phase3/T03_vit_small.yaml
+experiment_id: O03
+baseline: T03
+seed: 42
+plan: phase4
+stage: improvement
+output_root: outputs/phase4
+device: cuda
+owner_role: lead
+purpose: B
+hypothesis: ''
+changed_factor: augmentation
+augmentation: color_jitter

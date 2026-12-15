@@ -1,0 +1,28 @@
+/root/.venvs/catdog/lib/python3.12/site-packages/torch/autograd/graph.py:823: UserWarning: adaptive_avg_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:92.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+C2_V01_123 epoch 1/10: train_loss=0.4826 val_loss=0.3604 val_acc=0.8380
+C2_V01_123 epoch 2/10: train_loss=0.3096 val_loss=0.2224 val_acc=0.9160
+C2_V01_123 epoch 3/10: train_loss=0.2383 val_loss=0.2186 val_acc=0.9150
+C2_V01_123 epoch 4/10: train_loss=0.1916 val_loss=0.2055 val_acc=0.9215
+C2_V01_123 epoch 5/10: train_loss=0.1599 val_loss=0.2295 val_acc=0.9075
+C2_V01_123 epoch 6/10: train_loss=0.1448 val_loss=0.1963 val_acc=0.9235
+C2_V01_123 epoch 7/10: train_loss=0.1359 val_loss=0.1921 val_acc=0.9265
+C2_V01_123 epoch 8/10: train_loss=0.1313 val_loss=0.1906 val_acc=0.9265
+C2_V01_123 epoch 9/10: train_loss=0.1303 val_loss=0.1900 val_acc=0.9265
+C2_V01_123 epoch 10/10: train_loss=0.1293 val_loss=0.1901 val_acc=0.9275
+/root/.venvs/catdog/lib/python3.12/site-packages/torch/autograd/graph.py:823: UserWarning: adaptive_avg_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:92.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+C2_V01_2026 epoch 1/10: train_loss=0.4690 val_loss=0.2700 val_acc=0.8950
+C2_V01_2026 epoch 2/10: train_loss=0.2989 val_loss=0.2529 val_acc=0.8940
+C2_V01_2026 epoch 3/10: train_loss=0.2390 val_loss=0.2108 val_acc=0.9210
+C2_V01_2026 epoch 4/10: train_loss=0.1882 val_loss=0.2027 val_acc=0.9170
+C2_V01_2026 epoch 5/10: train_loss=0.1577 val_loss=0.1940 val_acc=0.9225
+C2_V01_2026 epoch 6/10: train_loss=0.1444 val_loss=0.1946 val_acc=0.9275
+C2_V01_2026 epoch 7/10: train_loss=0.1355 val_loss=0.1902 val_acc=0.9255
+C2_V01_2026 epoch 8/10: train_loss=0.1314 val_loss=0.1906 val_acc=0.9275
+C2_V01_2026 epoch 9/10: train_loss=0.1298 val_loss=0.1901 val_acc=0.9280
+C2_V01_2026 epoch 10/10: train_loss=0.1294 val_loss=0.1899 val_acc=0.9270
+{
+  "runs_requested": 2,
+  "failed": []
+}

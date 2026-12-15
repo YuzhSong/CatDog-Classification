@@ -1,0 +1,16 @@
+/root/.venvs/catdog/lib/python3.12/site-packages/torch/autograd/graph.py:823: UserWarning: adaptive_avg_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:92.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+C2_V01 epoch 1/10: train_loss=0.4596 val_loss=0.2729 val_acc=0.8960
+C2_V01 epoch 2/10: train_loss=0.3004 val_loss=0.2462 val_acc=0.9065
+C2_V01 epoch 3/10: train_loss=0.2359 val_loss=0.2126 val_acc=0.9150
+C2_V01 epoch 4/10: train_loss=0.1858 val_loss=0.2210 val_acc=0.9090
+C2_V01 epoch 5/10: train_loss=0.1594 val_loss=0.2108 val_acc=0.9130
+C2_V01 epoch 6/10: train_loss=0.1449 val_loss=0.2124 val_acc=0.9170
+C2_V01 epoch 7/10: train_loss=0.1347 val_loss=0.1873 val_acc=0.9295
+C2_V01 epoch 8/10: train_loss=0.1315 val_loss=0.1883 val_acc=0.9300
+C2_V01 epoch 9/10: train_loss=0.1299 val_loss=0.1875 val_acc=0.9310
+C2_V01 epoch 10/10: train_loss=0.1288 val_loss=0.1875 val_acc=0.9305
+{
+  "runs_requested": 1,
+  "failed": []
+}

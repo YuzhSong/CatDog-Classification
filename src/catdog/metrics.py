@@ -47,6 +47,8 @@ def training_plot(history: list[dict], path):
     axes[1].plot(epochs, [row["val_macro_f1"] for row in history], label="macro F1")
     axes[1].set(xlabel="Epoch", ylabel="Validation score", ylim=(0, 1))
     axes[2].plot(epochs, [row["learning_rate"] for row in history], label="learning rate")
+    if "head_lr" in history[0]:
+        axes[2].plot(epochs, [row["head_lr"] for row in history], label="head")
     axes[2].set(xlabel="Epoch", ylabel="Learning rate at epoch start")
     for axis in axes:
         axis.legend()

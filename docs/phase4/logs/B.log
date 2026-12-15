@@ -1,0 +1,38 @@
+/root/.venvs/catdog/lib/python3.12/site-packages/torch/autograd/graph.py:823: UserWarning: adaptive_avg_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:92.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+O01 epoch 1/10: train_loss=0.4290 val_loss=0.2646 val_acc=0.8865
+O01 epoch 2/10: train_loss=0.2379 val_loss=0.2680 val_acc=0.8820
+O01 epoch 3/10: train_loss=0.1625 val_loss=0.2244 val_acc=0.9010
+O01 epoch 4/10: train_loss=0.0966 val_loss=0.2498 val_acc=0.9090
+O01 epoch 5/10: train_loss=0.0692 val_loss=0.2185 val_acc=0.9215
+O01 epoch 6/10: train_loss=0.0385 val_loss=0.2311 val_acc=0.9230
+O01 epoch 7/10: train_loss=0.0218 val_loss=0.2533 val_acc=0.9215
+O01 epoch 8/10: train_loss=0.0132 val_loss=0.2652 val_acc=0.9250
+O01 epoch 9/10: train_loss=0.0089 val_loss=0.2625 val_acc=0.9275
+O01 epoch 10/10: train_loss=0.0093 val_loss=0.2636 val_acc=0.9285
+O02 epoch 1/10: train_loss=0.3991 val_loss=0.2793 val_acc=0.8790
+O02 epoch 2/10: train_loss=0.2527 val_loss=0.2145 val_acc=0.9115
+O02 epoch 3/10: train_loss=0.1863 val_loss=0.2062 val_acc=0.9185
+O02 epoch 4/10: train_loss=0.1335 val_loss=0.1962 val_acc=0.9255
+O02 epoch 5/10: train_loss=0.0872 val_loss=0.1766 val_acc=0.9360
+O02 epoch 6/10: train_loss=0.0580 val_loss=0.1747 val_acc=0.9370
+O02 epoch 7/10: train_loss=0.0375 val_loss=0.1676 val_acc=0.9425
+O02 epoch 8/10: train_loss=0.0174 val_loss=0.1661 val_acc=0.9450
+O02 epoch 9/10: train_loss=0.0100 val_loss=0.1672 val_acc=0.9440
+O02 epoch 10/10: train_loss=0.0096 val_loss=0.1643 val_acc=0.9470
+/root/.venvs/catdog/lib/python3.12/site-packages/torch/autograd/graph.py:823: UserWarning: Flash Attention defaults to a non-deterministic algorithm. To explicitly enable determinism call torch.use_deterministic_algorithms(True, warn_only=False). (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/attention_backward.cu:102.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+O03 epoch 1/10: train_loss=0.2548 val_loss=0.1703 val_acc=0.9295
+O03 epoch 2/10: train_loss=0.1280 val_loss=0.1522 val_acc=0.9390
+O03 epoch 3/10: train_loss=0.0777 val_loss=0.1783 val_acc=0.9365
+O03 epoch 4/10: train_loss=0.0406 val_loss=0.1646 val_acc=0.9375
+O03 epoch 5/10: train_loss=0.0290 val_loss=0.1495 val_acc=0.9535
+O03 epoch 6/10: train_loss=0.0088 val_loss=0.1667 val_acc=0.9540
+O03 epoch 7/10: train_loss=0.0049 val_loss=0.1434 val_acc=0.9595
+O03 epoch 8/10: train_loss=0.0008 val_loss=0.1515 val_acc=0.9595
+O03 epoch 9/10: train_loss=0.0004 val_loss=0.1511 val_acc=0.9600
+O03 epoch 10/10: train_loss=0.0005 val_loss=0.1514 val_acc=0.9600
+{
+  "runs_requested": 3,
+  "failed": []
+}
