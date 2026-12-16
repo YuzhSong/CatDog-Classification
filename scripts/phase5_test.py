@@ -20,7 +20,7 @@ from catdog.io import write_csv, write_json
 from catdog.models import build_transforms
 from catdog.queue import gpu_lock
 
-LOCK = "41390c7e3a56b94d647cca8ab369ebc40d9e940dd3d67c2a86831c8a543e7adf"
+LOCK = "f8a6568c6614a05f5e1c853232624222dd754e5cf2cc41052cbb4e41aff39040"
 
 
 def verify_manifest(data):
