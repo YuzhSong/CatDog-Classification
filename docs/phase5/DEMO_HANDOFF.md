@@ -1,6 +1,8 @@
 # 梁家程 · 本地推理接入
 
-计划交付的包为 catdog-demo.tar.gz，使用前核对本目录中的实测验收记录及校验和。没有 demo_checks.json 时仅可据此开发接口，不能宣称权重已验收。无需 CIFAR-10 或预训练下载。使用项目固定依赖与本分支 Python 代码，解包后在模型目录执行 `sha256sum -c SHA256SUMS`，仅加载项目交付的可信权重。
+待发布的 catdog-demo.tar.gz 已在服务器生成，未上传 Release。包大小 1,080,663,103 字节，SHA-256 为 `8f219475c47b30b2576f03a4a03e846cc907255f2c74972622f90f761fa91edb`。四份权重校验通过，均用同一张验证图在 CPU 重新加载两次，两次结果完全一致。见 [实测概率](demo_checks.json)、[逐文件摘要](SHA256SUMS) 和 [打包日志](package.log)。此检查覆盖推理链路，不能证明任意外部图片都能正确识别。
+
+无需 CIFAR-10 或预训练下载。使用 Python 3.12 与项目固定依赖，仓库根目录运行 `python -m pip install -e .`。将包解压到项目根目录，在 demo 目录运行 `sha256sum -c SHA256SUMS`，Windows 可用 `Get-FileHash *.pt` 对照摘要。仅加载项目交付的可信权重。
 
 | 文件 | seed | 验证最佳轮 | 用途 |
 |---|---:|---:|---|

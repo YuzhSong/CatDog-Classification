@@ -8,6 +8,21 @@ from catdog.io import read_json
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 
+def test_recompute_frozen_test_statistics():
+    from phase4_audit import table
+    from phase5_freeze import GROUPS, ROOT
+    from phase5_report import collect, summary
+
+    records, pairs = collect()
+    assert len(records) == 21 and len(pairs) == 4
+    stats = {r["group"]: r for r in table(ROOT / "SEED_STABILITY.csv")}
+    for name in GROUPS:
+        row = summary(name, [r for r in records if r["group"] == name])
+        for key, value in row.items():
+            if key != "group":
+                assert float(stats[name][key]) == pytest.approx(value, abs=1e-9)
+
+
 def test_lock_covers_full_roster():
     from phase5_freeze import DEMO, ROOT, freeze
     from phase5_test import verify_manifest
