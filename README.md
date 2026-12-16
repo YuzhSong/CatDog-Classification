@@ -1,5 +1,9 @@
 # CatDog-Classification
 
+**[第四阶段研究报告](docs/phase4/README.md)** · [答辩摘要](docs/phase4/DEFENSE.md) · [40 份验证记录](docs/phase4/validation.csv)
+
+第四阶段已完成 25 次新训练，复用 15 份历史结果。以下早期方案保留供追溯，独立测试尚未执行。
+
 **基于 CNN 与 Vision Transformer 的猫狗图像分类及性能优化研究**
 
 Cat vs. Dog Classification: CNN and Vision Transformer Benchmark

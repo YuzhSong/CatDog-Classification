@@ -1,0 +1,12 @@
+extends: ../../phase3/V01_vgg11.yaml
+experiment_id: A_V01_2026
+baseline: V01
+seed: 2026
+plan: phase4
+stage: improvement
+output_root: outputs/phase4
+device: cuda
+owner_role: lead
+purpose: A
+hypothesis: ''
+changed_factor: seed

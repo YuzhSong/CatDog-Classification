@@ -1,0 +1,44 @@
+D_B02 epoch 1/20: train_loss=0.4282 val_loss=0.2633 val_acc=0.8875
+D_B02 epoch 2/20: train_loss=0.2221 val_loss=0.1952 val_acc=0.9225
+D_B02 epoch 3/20: train_loss=0.1380 val_loss=0.2116 val_acc=0.9165
+D_B02 epoch 4/20: train_loss=0.0877 val_loss=0.2021 val_acc=0.9220
+D_B02 epoch 5/20: train_loss=0.0639 val_loss=0.2101 val_acc=0.9210
+D_B02 epoch 6/20: train_loss=0.0555 val_loss=0.2148 val_acc=0.9300
+D_B02 epoch 7/20: train_loss=0.0481 val_loss=0.2046 val_acc=0.9295
+D_B02 epoch 8/20: train_loss=0.0252 val_loss=0.2077 val_acc=0.9350
+D_B02 epoch 9/20: train_loss=0.0261 val_loss=0.1869 val_acc=0.9370
+D_B02 epoch 10/20: train_loss=0.0179 val_loss=0.2160 val_acc=0.9290
+D_B02 epoch 11/20: train_loss=0.0117 val_loss=0.2010 val_acc=0.9385
+D_B02 epoch 12/20: train_loss=0.0111 val_loss=0.2095 val_acc=0.9380
+D_B02 epoch 13/20: train_loss=0.0056 val_loss=0.2008 val_acc=0.9415
+D_B02 epoch 14/20: train_loss=0.0040 val_loss=0.1930 val_acc=0.9425
+D_B02 epoch 15/20: train_loss=0.0027 val_loss=0.1924 val_acc=0.9440
+D_B02 epoch 16/20: train_loss=0.0021 val_loss=0.1914 val_acc=0.9400
+D_B02 epoch 17/20: train_loss=0.0019 val_loss=0.1849 val_acc=0.9430
+D_B02 epoch 18/20: train_loss=0.0027 val_loss=0.1833 val_acc=0.9455
+D_B02 epoch 19/20: train_loss=0.0018 val_loss=0.1872 val_acc=0.9435
+D_B02 epoch 20/20: train_loss=0.0022 val_loss=0.1882 val_acc=0.9470
+D_R02 epoch 1/20: train_loss=0.4000 val_loss=0.3279 val_acc=0.8625
+D_R02 epoch 2/20: train_loss=0.2648 val_loss=0.2597 val_acc=0.8930
+D_R02 epoch 3/20: train_loss=0.1956 val_loss=0.2407 val_acc=0.9080
+D_R02 epoch 4/20: train_loss=0.1462 val_loss=0.2254 val_acc=0.9050
+D_R02 epoch 5/20: train_loss=0.1164 val_loss=0.2581 val_acc=0.9085
+D_R02 epoch 6/20: train_loss=0.0940 val_loss=0.2165 val_acc=0.9225
+D_R02 epoch 7/20: train_loss=0.0865 val_loss=0.2436 val_acc=0.9140
+D_R02 epoch 8/20: train_loss=0.0528 val_loss=0.2404 val_acc=0.9225
+D_R02 epoch 9/20: train_loss=0.0566 val_loss=0.2258 val_acc=0.9290
+D_R02 epoch 10/20: train_loss=0.0420 val_loss=0.2239 val_acc=0.9300
+D_R02 epoch 11/20: train_loss=0.0234 val_loss=0.2373 val_acc=0.9265
+D_R02 epoch 12/20: train_loss=0.0195 val_loss=0.2309 val_acc=0.9255
+D_R02 epoch 13/20: train_loss=0.0093 val_loss=0.2154 val_acc=0.9350
+D_R02 epoch 14/20: train_loss=0.0054 val_loss=0.2364 val_acc=0.9390
+D_R02 epoch 15/20: train_loss=0.0043 val_loss=0.2165 val_acc=0.9410
+D_R02 epoch 16/20: train_loss=0.0021 val_loss=0.2247 val_acc=0.9390
+D_R02 epoch 17/20: train_loss=0.0021 val_loss=0.2230 val_acc=0.9375
+D_R02 epoch 18/20: train_loss=0.0017 val_loss=0.2254 val_acc=0.9410
+D_R02 epoch 19/20: train_loss=0.0012 val_loss=0.2251 val_acc=0.9380
+D_R02 epoch 20/20: train_loss=0.0014 val_loss=0.2229 val_acc=0.9400
+{
+  "runs_requested": 2,
+  "failed": []
+}

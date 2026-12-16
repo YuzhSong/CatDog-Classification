@@ -1,0 +1,33 @@
+{
+  "preprocessing": {
+    "architecture": "torchvision.vgg11",
+    "weights": "VGG11_Weights.IMAGENET1K_V1",
+    "url": "https://download.pytorch.org/models/vgg11-8a719046.pth",
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "interpolation": "bilinear",
+    "resize_size": 256,
+    "pretrained_loaded": true,
+    "pretraining_data": "ImageNet-1k",
+    "image_size": 224,
+    "fine_tuning": "all_parameters"
+  },
+  "complexity": {
+    "parameters": 128774530,
+    "trainable_parameters": 128774530,
+    "macs": 7605027328,
+    "flops_2x_macs": 15210054656,
+    "unsupported_ops": {
+      "aten::max_pool2d": 5
+    },
+    "profile_status": "fvcore_one_multiply_add_counts_as_one"
+  }
+}

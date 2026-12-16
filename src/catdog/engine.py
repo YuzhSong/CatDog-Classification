@@ -75,14 +75,36 @@ def schedule_factor(step: int, total_steps: int, warmup_ratio: float, scheduler:
     return 0.5 * (1 + math.cos(math.pi * min(1.0, progress)))
 
 
+def parameter_groups(model, config):
+    if config.head_lr is None:
+        return model.parameters()
+    name = {"vgg11": "classifier.6", "resnet18": "fc", "vit_small": "head"}[config.model]
+    head = list(model.get_submodule(name).parameters())
+    ids = {id(p) for p in head}
+    backbone = [p for p in model.parameters() if id(p) not in ids]
+    if not head or not backbone:
+        raise ValueError("Empty parameter group")
+    return [
+        {"params": backbone, "name": "backbone", "lr": config.learning_rate},
+        {"params": head, "name": name, "lr": config.head_lr},
+    ]
+
+
 def epoch_pass(
-    model, batches, device: str, amp: bool, optimizer=None, scaler=None, scheduler=None
+    model,
+    batches,
+    device: str,
+    amp: bool,
+    optimizer=None,
+    scaler=None,
+    scheduler=None,
+    label_smoothing=0.0,
 ) -> dict:
     train = optimizer is not None
     model.train(train)
     loss_sum, count = 0.0, 0
     targets, predictions, rows = [], [], []
-    criterion = nn.CrossEntropyLoss()
+    criterion = nn.CrossEntropyLoss(label_smoothing=label_smoothing if train else 0.0)
     start = time.perf_counter()
     with torch.set_grad_enabled(train):
         for images, labels, indices in batches:
@@ -236,13 +258,12 @@ def _train(config: Config, run_dir: Path, resume: bool) -> dict:
     generator = torch.Generator().manual_seed(config.seed)
     train_loader = loader(train_data, config, True, generator)
     val_loader = loader(val_data, config, False)
+    parameters = parameter_groups(model, config)
     optimizer = (
-        torch.optim.AdamW(
-            model.parameters(), lr=config.learning_rate, weight_decay=config.weight_decay
-        )
+        torch.optim.AdamW(parameters, lr=config.learning_rate, weight_decay=config.weight_decay)
         if config.optimizer == "adamw"
         else torch.optim.SGD(
-            model.parameters(),
+            parameters,
             lr=config.learning_rate,
             momentum=config.momentum,
             weight_decay=config.weight_decay,
@@ -277,14 +298,23 @@ def _train(config: Config, run_dir: Path, resume: bool) -> dict:
     started = time.perf_counter()
     for epoch in range(len(history) + 1, config.epochs + 1):
         lr = optimizer.param_groups[0]["lr"]
+        extra = {"head_lr": optimizer.param_groups[1]["lr"]} if config.head_lr else {}
         train_metrics = epoch_pass(
-            model, train_loader, config.device, amp, optimizer, scaler, scheduler
+            model,
+            train_loader,
+            config.device,
+            amp,
+            optimizer,
+            scaler,
+            scheduler,
+            label_smoothing=config.label_smoothing,
         )
         val_metrics = epoch_pass(model, val_loader, config.device, amp)
         history.append(
             {
                 "epoch": epoch,
                 "learning_rate": lr,
+                **extra,
                 "train_loss": train_metrics["loss"],
                 "train_accuracy": train_metrics["accuracy"],
                 "val_loss": val_metrics["loss"],
