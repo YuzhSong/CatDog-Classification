@@ -1,5 +1,9 @@
 # CatDog-Classification
 
+**[第五阶段独立测试报告](docs/phase5/TEST_REPORT.md)** · [模型冻结清单](docs/phase5/FINAL_FREEZE.md) · [Demo 交接](docs/phase5/DEMO_HANDOFF.md)
+
+已按冻结方案评估 7 组 × 3 个训练种子。以下第四阶段及更早的进度描述仅对应当时的研究状态。
+
 **[第四阶段研究报告](docs/phase4/README.md)** · [答辩摘要](docs/phase4/DEFENSE.md) · [40 份验证记录](docs/phase4/validation.csv)
 
 第四阶段已完成 25 次新训练，复用 15 份历史结果。以下早期方案保留供追溯，独立测试尚未执行。

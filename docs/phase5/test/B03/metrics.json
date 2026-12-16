@@ -1,0 +1,38 @@
+{
+  "accuracy": 0.9575,
+  "macro_f1": 0.9574999043747848,
+  "confusion_matrix": [
+    [
+      956,
+      44
+    ],
+    [
+      41,
+      959
+    ]
+  ],
+  "per_class": [
+    {
+      "class": "cat",
+      "precision": 0.958876629889669,
+      "recall": 0.956,
+      "f1": 0.9574361542313471,
+      "support": 1000
+    },
+    {
+      "class": "dog",
+      "precision": 0.9561316051844466,
+      "recall": 0.959,
+      "f1": 0.9575636545182226,
+      "support": 1000
+    }
+  ],
+  "sample_count": 2000,
+  "loss": 0.15541859773942268,
+  "seconds": 2.1799799911677837,
+  "sha256": "6c07d68b574c0219ee54f90abc58d1f26fd7e24fb5ae21df5513191f77e19898",
+  "id": "B03",
+  "split": "test",
+  "lock": "f8a6568c6614a05f5e1c853232624222dd754e5cf2cc41052cbb4e41aff39040",
+  "predictions_sha256": "7222d25595853130bea6dc7bbd24e6180c96918d2e6211ce51bcdca20f09c1d9"
+}

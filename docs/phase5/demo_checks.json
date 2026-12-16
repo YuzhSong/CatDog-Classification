@@ -1,0 +1,62 @@
+[
+  {
+    "group": "V01",
+    "sha256": "1544661d7ae2c3386bcee2f0adebdbb3063609400be5b70e1b252811646693a2",
+    "image_sha256": "82dbfe04952d746c82b191a61454dc767ac340ff788e86f4351518dda93bdc01",
+    "prediction": "dog",
+    "predicted_class": "dog",
+    "cat_probability": 0.4358966648578644,
+    "dog_probability": 0.5641033053398132,
+    "probabilities": {
+      "cat": 0.4358966648578644,
+      "dog": 0.5641033053398132
+    },
+    "checkpoint": "outputs/phase5/demo/V01.pt",
+    "synthetic_training": false
+  },
+  {
+    "group": "C2_V01",
+    "sha256": "c6f23648b099bb610c413695799580451539c38933f575bb73a02d548065f005",
+    "image_sha256": "82dbfe04952d746c82b191a61454dc767ac340ff788e86f4351518dda93bdc01",
+    "prediction": "cat",
+    "predicted_class": "cat",
+    "cat_probability": 0.573792576789856,
+    "dog_probability": 0.42620739340782166,
+    "probabilities": {
+      "cat": 0.573792576789856,
+      "dog": 0.42620739340782166
+    },
+    "checkpoint": "outputs/phase5/demo/C2_V01.pt",
+    "synthetic_training": false
+  },
+  {
+    "group": "O02",
+    "sha256": "8c3ea1d6edad5436c8181052767419a9f931a962c232ee456bf6a602707082d0",
+    "image_sha256": "82dbfe04952d746c82b191a61454dc767ac340ff788e86f4351518dda93bdc01",
+    "prediction": "dog",
+    "predicted_class": "dog",
+    "cat_probability": 0.0546632818877697,
+    "dog_probability": 0.9453366994857788,
+    "probabilities": {
+      "cat": 0.0546632818877697,
+      "dog": 0.9453366994857788
+    },
+    "checkpoint": "outputs/phase5/demo/O02.pt",
+    "synthetic_training": false
+  },
+  {
+    "group": "T03",
+    "sha256": "c13ba1560f09822f1cdbee45b558b17a3356cfe254fe73f3b0d50e3f7435a841",
+    "image_sha256": "82dbfe04952d746c82b191a61454dc767ac340ff788e86f4351518dda93bdc01",
+    "prediction": "dog",
+    "predicted_class": "dog",
+    "cat_probability": 0.0015292196767404675,
+    "dog_probability": 0.9984707236289978,
+    "probabilities": {
+      "cat": 0.0015292196767404675,
+      "dog": 0.9984707236289978
+    },
+    "checkpoint": "outputs/phase5/demo/T03.pt",
+    "synthetic_training": false
+  }
+]
