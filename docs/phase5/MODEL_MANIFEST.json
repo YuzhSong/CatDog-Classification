@@ -1,0 +1,2167 @@
+{
+  "source_commit": "a541f7c9ef37cbe183181e6e18ddd6f7652c82c0",
+  "split_sha256": "c7a9d1dce2b836a300d6382d0d5cd6be86cfb22ef15d612ec167f7ea2f43913e",
+  "split_file": "data/splits/cifar10_catdog_seed42.json",
+  "classes": [
+    "cat",
+    "dog"
+  ],
+  "label_map": {
+    "3": 0,
+    "5": 1
+  },
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "pairs": [
+    [
+      "V01",
+      "B01"
+    ],
+    [
+      "C2_V01",
+      "V01"
+    ],
+    [
+      "O02",
+      "B02"
+    ],
+    [
+      "T03",
+      "B03"
+    ]
+  ],
+  "demo_seed": 42,
+  "primary": "T03",
+  "confidence_threshold": 0.95,
+  "ece_bins": 10,
+  "selection": "max validation accuracy, then min hard-label CE",
+  "precision_recall": "macro",
+  "brier": "binary dog",
+  "inference": "FP32",
+  "entries": [
+    {
+      "group": "B01",
+      "id": "B01",
+      "seed": 42,
+      "epoch": 7,
+      "demo": false,
+      "root": "original",
+      "path": "outputs/B01/seed42/best.pt",
+      "sha256": "9852b3c8e3e47193f96f30565d150681ed62ddeff8272e14eeefe68ab31a17af",
+      "config": {
+        "experiment_id": "B01",
+        "model": "vgg11",
+        "baseline": "",
+        "purpose": "Pretrained full-parameter baseline",
+        "plan": "",
+        "owner_role": "",
+        "hypothesis": "",
+        "changed_factor": "",
+        "seed": 42,
+        "split_seed": 42,
+        "data_root": "data",
+        "split_file": "data/splits/cifar10_catdog_seed42.json",
+        "output_root": "outputs",
+        "pretrained": true,
+        "epochs": 10,
+        "batch_size": 32,
+        "learning_rate": 0.0001,
+        "head_lr": null,
+        "label_smoothing": 0.0,
+        "weight_decay": 0.01,
+        "optimizer": "adamw",
+        "momentum": 0.9,
+        "scheduler": "cosine",
+        "warmup_ratio": 0.05,
+        "augmentation": "flip",
+        "image_size": 224,
+        "amp": true,
+        "num_workers": 4,
+        "device": "cuda",
+        "deterministic": true,
+        "train_fraction": 1.0,
+        "profile": true,
+        "stage": "screening",
+        "synthetic": false
+      },
+      "fingerprint": "444ddc27858c868830e281dd33ad5b88c5e35a047fd7accd701960a9e314afd3",
+      "preprocessing": {
+        "architecture": "torchvision.vgg11",
+        "weights": "VGG11_Weights.IMAGENET1K_V1",
+        "url": "https://download.pytorch.org/models/vgg11-8a719046.pth",
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ],
+        "interpolation": "bilinear",
+        "resize_size": 256,
+        "pretrained_loaded": true,
+        "pretraining_data": "ImageNet-1k",
+        "image_size": 224,
+        "fine_tuning": "all_parameters"
+      },
+      "validation": {
+        "accuracy": 0.921,
+        "macro_f1": 0.9209866467432997,
+        "confusion_matrix": [
+          [
+            908,
+            92
+          ],
+          [
+            66,
+            934
+          ]
+        ],
+        "per_class": [
+          {
+            "class": "cat",
+            "precision": 0.9322381930184805,
+            "recall": 0.908,
+            "f1": 0.9199594731509626,
+            "support": 1000
+          },
+          {
+            "class": "dog",
+            "precision": 0.9103313840155945,
+            "recall": 0.934,
+            "f1": 0.9220138203356367,
+            "support": 1000
+          }
+        ],
+        "sample_count": 2000,
+        "loss": 0.33144133549928667
+      },
+      "archive": "docs/evidence/baseline_seed42/B01"
+    },
+    {
+      "group": "B01",
+      "id": "A_B01_123",
+      "seed": 123,
+      "epoch": 10,
+      "demo": false,
+      "root": "phase4",
+      "path": "outputs/phase4/A_B01_123/seed123/best.pt",
+      "sha256": "b8d5a0ed0dc5990ce9088b1566961753804cfb246fcfe39938850a6cba876641",
+      "config": {
+        "experiment_id": "A_B01_123",
+        "model": "vgg11",
+        "baseline": "B01",
+        "purpose": "A",
+        "plan": "phase4",
+        "owner_role": "lead",
+        "hypothesis": "",
+        "changed_factor": "seed",
+        "seed": 123,
+        "split_seed": 42,
+        "data_root": "data",
+        "split_file": "data/splits/cifar10_catdog_seed42.json",
+        "output_root": "outputs/phase4",
+        "pretrained": true,
+        "epochs": 10,
+        "batch_size": 32,
+        "learning_rate": 0.0001,
+        "head_lr": null,
+        "label_smoothing": 0.0,
+        "weight_decay": 0.01,
+        "optimizer": "adamw",
+        "momentum": 0.9,
+        "scheduler": "cosine",
+        "warmup_ratio": 0.05,
+        "augmentation": "flip",
+        "image_size": 224,
+        "amp": true,
+        "num_workers": 4,
+        "device": "cuda",
+        "deterministic": true,
+        "train_fraction": 1.0,
+        "profile": true,
+        "stage": "improvement",
+        "synthetic": false
+      },
+      "fingerprint": "300903f8f874eff897cf4d28ba3bdf9699d130ee653862e5412a577a2adaf999",
+      "preprocessing": {
+        "architecture": "torchvision.vgg11",
+        "weights": "VGG11_Weights.IMAGENET1K_V1",
+        "url": "https://download.pytorch.org/models/vgg11-8a719046.pth",
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ],
+        "interpolation": "bilinear",
+        "resize_size": 256,
+        "pretrained_loaded": true,
+        "pretraining_data": "ImageNet-1k",
+        "image_size": 224,
+        "fine_tuning": "all_parameters"
+      },
+      "validation": {
+        "accuracy": 0.935,
+        "macro_f1": 0.935,
+        "confusion_matrix": [
+          [
+            935,
+            65
+          ],
+          [
+            65,
+            935
+          ]
+        ],
+        "per_class": [
+          {
+            "class": "cat",
+            "precision": 0.935,
+            "recall": 0.935,
+            "f1": 0.935,
+            "support": 1000
+          },
+          {
+            "class": "dog",
+            "precision": 0.935,
+            "recall": 0.935,
+            "f1": 0.935,
+            "support": 1000
+          }
+        ],
+        "sample_count": 2000,
+        "loss": 0.30266546285152435
+      },
+      "archive": "docs/phase4/evidence/A_B01_123"
+    },
+    {
+      "group": "B01",
+      "id": "A_B01_2026",
+      "seed": 2026,
+      "epoch": 10,
+      "demo": false,
+      "root": "phase4",
+      "path": "outputs/phase4/A_B01_2026/seed2026/best.pt",
+      "sha256": "14ffc0017666577d0afea47929e5652435cdaf00e03fd39f8d670a04f3962bd1",
+      "config": {
+        "experiment_id": "A_B01_2026",
+        "model": "vgg11",
+        "baseline": "B01",
+        "purpose": "A",
+        "plan": "phase4",
+        "owner_role": "lead",
+        "hypothesis": "",
+        "changed_factor": "seed",
+        "seed": 2026,
+        "split_seed": 42,
+        "data_root": "data",
+        "split_file": "data/splits/cifar10_catdog_seed42.json",
+        "output_root": "outputs/phase4",
+        "pretrained": true,
+        "epochs": 10,
+        "batch_size": 32,
+        "learning_rate": 0.0001,
+        "head_lr": null,
+        "label_smoothing": 0.0,
+        "weight_decay": 0.01,
+        "optimizer": "adamw",
+        "momentum": 0.9,
+        "scheduler": "cosine",
+        "warmup_ratio": 0.05,
+        "augmentation": "flip",
+        "image_size": 224,
+        "amp": true,
+        "num_workers": 4,
+        "device": "cuda",
+        "deterministic": true,
+        "train_fraction": 1.0,
+        "profile": true,
+        "stage": "improvement",
+        "synthetic": false
+      },
+      "fingerprint": "35d539315d114b6db97428b4da42dec38d24b79eb0a3cd9e611ec428d3286912",
+      "preprocessing": {
+        "architecture": "torchvision.vgg11",
+        "weights": "VGG11_Weights.IMAGENET1K_V1",
+        "url": "https://download.pytorch.org/models/vgg11-8a719046.pth",
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ],
+        "interpolation": "bilinear",
+        "resize_size": 256,
+        "pretrained_loaded": true,
+        "pretraining_data": "ImageNet-1k",
+        "image_size": 224,
+        "fine_tuning": "all_parameters"
+      },
+      "validation": {
+        "accuracy": 0.9275,
+        "macro_f1": 0.9274995468721678,
+        "confusion_matrix": [
+          [
+            925,
+            75
+          ],
+          [
+            70,
+            930
+          ]
+        ],
+        "per_class": [
+          {
+            "class": "cat",
+            "precision": 0.9296482412060302,
+            "recall": 0.925,
+            "f1": 0.9273182957393483,
+            "support": 1000
+          },
+          {
+            "class": "dog",
+            "precision": 0.9253731343283582,
+            "recall": 0.93,
+            "f1": 0.9276807980049875,
+            "support": 1000
+          }
+        ],
+        "sample_count": 2000,
+        "loss": 0.3059560980796814
+      },
+      "archive": "docs/phase4/evidence/A_B01_2026"
+    },
+    {
+      "group": "V01",
+      "id": "V01",
+      "seed": 42,
+      "epoch": 10,
+      "demo": true,
+      "root": "original",
+      "path": "outputs/phase3/V01/seed42/best.pt",
+      "sha256": "1544661d7ae2c3386bcee2f0adebdbb3063609400be5b70e1b252811646693a2",
+      "config": {
+        "experiment_id": "V01",
+        "model": "vgg11",
+        "baseline": "B01",
+        "purpose": "单因素调参：较低学习率能否改善验证表现并减轻波动",
+        "plan": "phase3",
+        "owner_role": "组员A",
+        "hypothesis": "较低学习率能否改善验证表现并减轻波动",
+        "changed_factor": "learning_rate",
+        "seed": 42,
+        "split_seed": 42,
+        "data_root": "data",
+        "split_file": "data/splits/cifar10_catdog_seed42.json",
+        "output_root": "outputs/phase3",
+        "pretrained": true,
+        "epochs": 10,
+        "batch_size": 32,
+        "learning_rate": 3e-05,
+        "head_lr": null,
+        "label_smoothing": 0.0,
+        "weight_decay": 0.01,
+        "optimizer": "adamw",
+        "momentum": 0.9,
+        "scheduler": "cosine",
+        "warmup_ratio": 0.05,
+        "augmentation": "flip",
+        "image_size": 224,
+        "amp": true,
+        "num_workers": 4,
+        "device": "cuda",
+        "deterministic": true,
+        "train_fraction": 1.0,
+        "profile": true,
+        "stage": "screening",
+        "synthetic": false
+      },
+      "fingerprint": "5f1039b81f6bee939f2e7d52aa1411343b3e9310a1cc5ffaf7b55839a66b075b",
+      "preprocessing": {
+        "architecture": "torchvision.vgg11",
+        "weights": "VGG11_Weights.IMAGENET1K_V1",
+        "url": "https://download.pytorch.org/models/vgg11-8a719046.pth",
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ],
+        "interpolation": "bilinear",
+        "resize_size": 256,
+        "pretrained_loaded": true,
+        "pretraining_data": "ImageNet-1k",
+        "image_size": 224,
+        "fine_tuning": "all_parameters"
+      },
+      "validation": {
+        "accuracy": 0.932,
+        "macro_f1": 0.932,
+        "confusion_matrix": [
+          [
+            932,
+            68
+          ],
+          [
+            68,
+            932
+          ]
+        ],
+        "per_class": [
+          {
+            "class": "cat",
+            "precision": 0.932,
+            "recall": 0.932,
+            "f1": 0.932,
+            "support": 1000
+          },
+          {
+            "class": "dog",
+            "precision": 0.932,
+            "recall": 0.932,
+            "f1": 0.932,
+            "support": 1000
+          }
+        ],
+        "sample_count": 2000,
+        "loss": 0.2688900309205055
+      },
+      "archive": "docs/analysis/vgg11/evidence/V01"
+    },
+    {
+      "group": "V01",
+      "id": "A_V01_123",
+      "seed": 123,
+      "epoch": 10,
+      "demo": false,
+      "root": "phase4",
+      "path": "outputs/phase4/A_V01_123/seed123/best.pt",
+      "sha256": "c00ab337c2f431e7fad9229cb86f1d22c14e8aa199abeebb15b8f62525094549",
+      "config": {
+        "experiment_id": "A_V01_123",
+        "model": "vgg11",
+        "baseline": "V01",
+        "purpose": "A",
+        "plan": "phase4",
+        "owner_role": "lead",
+        "hypothesis": "",
+        "changed_factor": "seed",
+        "seed": 123,
+        "split_seed": 42,
+        "data_root": "data",
+        "split_file": "data/splits/cifar10_catdog_seed42.json",
+        "output_root": "outputs/phase4",
+        "pretrained": true,
+        "epochs": 10,
+        "batch_size": 32,
+        "learning_rate": 3e-05,
+        "head_lr": null,
+        "label_smoothing": 0.0,
+        "weight_decay": 0.01,
+        "optimizer": "adamw",
+        "momentum": 0.9,
+        "scheduler": "cosine",
+        "warmup_ratio": 0.05,
+        "augmentation": "flip",
+        "image_size": 224,
+        "amp": true,
+        "num_workers": 4,
+        "device": "cuda",
+        "deterministic": true,
+        "train_fraction": 1.0,
+        "profile": true,
+        "stage": "improvement",
+        "synthetic": false
+      },
+      "fingerprint": "0267f58fa21eb574de7b84820519935bd4bf0320b78d6c797acc2b9b11273ba7",
+      "preprocessing": {
+        "architecture": "torchvision.vgg11",
+        "weights": "VGG11_Weights.IMAGENET1K_V1",
+        "url": "https://download.pytorch.org/models/vgg11-8a719046.pth",
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ],
+        "interpolation": "bilinear",
+        "resize_size": 256,
+        "pretrained_loaded": true,
+        "pretraining_data": "ImageNet-1k",
+        "image_size": 224,
+        "fine_tuning": "all_parameters"
+      },
+      "validation": {
+        "accuracy": 0.9285,
+        "macro_f1": 0.9284991241142704,
+        "confusion_matrix": [
+          [
+            932,
+            68
+          ],
+          [
+            75,
+            925
+          ]
+        ],
+        "per_class": [
+          {
+            "class": "cat",
+            "precision": 0.9255213505461768,
+            "recall": 0.932,
+            "f1": 0.9287493771798705,
+            "support": 1000
+          },
+          {
+            "class": "dog",
+            "precision": 0.9315206445115811,
+            "recall": 0.925,
+            "f1": 0.9282488710486704,
+            "support": 1000
+          }
+        ],
+        "sample_count": 2000,
+        "loss": 0.2892112937569618
+      },
+      "archive": "docs/phase4/evidence/A_V01_123"
+    },
+    {
+      "group": "V01",
+      "id": "A_V01_2026",
+      "seed": 2026,
+      "epoch": 7,
+      "demo": false,
+      "root": "phase4",
+      "path": "outputs/phase4/A_V01_2026/seed2026/best.pt",
+      "sha256": "33c4d42552e7d426826a3c1827a3bcc3577d66d3b6252e62fa6cb267ad5dddcf",
+      "config": {
+        "experiment_id": "A_V01_2026",
+        "model": "vgg11",
+        "baseline": "V01",
+        "purpose": "A",
+        "plan": "phase4",
+        "owner_role": "lead",
+        "hypothesis": "",
+        "changed_factor": "seed",
+        "seed": 2026,
+        "split_seed": 42,
+        "data_root": "data",
+        "split_file": "data/splits/cifar10_catdog_seed42.json",
+        "output_root": "outputs/phase4",
+        "pretrained": true,
+        "epochs": 10,
+        "batch_size": 32,
+        "learning_rate": 3e-05,
+        "head_lr": null,
+        "label_smoothing": 0.0,
+        "weight_decay": 0.01,
+        "optimizer": "adamw",
+        "momentum": 0.9,
+        "scheduler": "cosine",
+        "warmup_ratio": 0.05,
+        "augmentation": "flip",
+        "image_size": 224,
+        "amp": true,
+        "num_workers": 4,
+        "device": "cuda",
+        "deterministic": true,
+        "train_fraction": 1.0,
+        "profile": true,
+        "stage": "improvement",
+        "synthetic": false
+      },
+      "fingerprint": "f6d09fbf753ff9cbc9dc48420bb4914b64c2dc15ef096437117eefd9e832aadc",
+      "preprocessing": {
+        "architecture": "torchvision.vgg11",
+        "weights": "VGG11_Weights.IMAGENET1K_V1",
+        "url": "https://download.pytorch.org/models/vgg11-8a719046.pth",
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ],
+        "interpolation": "bilinear",
+        "resize_size": 256,
+        "pretrained_loaded": true,
+        "pretraining_data": "ImageNet-1k",
+        "image_size": 224,
+        "fine_tuning": "all_parameters"
+      },
+      "validation": {
+        "accuracy": 0.9285,
+        "macro_f1": 0.928497837059571,
+        "confusion_matrix": [
+          [
+            923,
+            77
+          ],
+          [
+            66,
+            934
+          ]
+        ],
+        "per_class": [
+          {
+            "class": "cat",
+            "precision": 0.9332659251769464,
+            "recall": 0.923,
+            "f1": 0.9281045751633987,
+            "support": 1000
+          },
+          {
+            "class": "dog",
+            "precision": 0.923837784371909,
+            "recall": 0.934,
+            "f1": 0.9288910989557433,
+            "support": 1000
+          }
+        ],
+        "sample_count": 2000,
+        "loss": 0.257097136259079
+      },
+      "archive": "docs/phase4/evidence/A_V01_2026"
+    },
+    {
+      "group": "C2_V01",
+      "id": "C2_V01",
+      "seed": 42,
+      "epoch": 9,
+      "demo": true,
+      "root": "phase4",
+      "path": "outputs/phase4/C2_V01/seed42/best.pt",
+      "sha256": "c6f23648b099bb610c413695799580451539c38933f575bb73a02d548065f005",
+      "config": {
+        "experiment_id": "C2_V01",
+        "model": "vgg11",
+        "baseline": "V01",
+        "purpose": "C2",
+        "plan": "phase4",
+        "owner_role": "lead",
+        "hypothesis": "",
+        "changed_factor": "label_smoothing",
+        "seed": 42,
+        "split_seed": 42,
+        "data_root": "data",
+        "split_file": "data/splits/cifar10_catdog_seed42.json",
+        "output_root": "outputs/phase4",
+        "pretrained": true,
+        "epochs": 10,
+        "batch_size": 32,
+        "learning_rate": 3e-05,
+        "head_lr": null,
+        "label_smoothing": 0.05,
+        "weight_decay": 0.01,
+        "optimizer": "adamw",
+        "momentum": 0.9,
+        "scheduler": "cosine",
+        "warmup_ratio": 0.05,
+        "augmentation": "flip",
+        "image_size": 224,
+        "amp": true,
+        "num_workers": 4,
+        "device": "cuda",
+        "deterministic": true,
+        "train_fraction": 1.0,
+        "profile": true,
+        "stage": "improvement",
+        "synthetic": false
+      },
+      "fingerprint": "01e4b27c3cd816cf53c116dbe8893ec7210a9ee668e40d960392625f499993d3",
+      "preprocessing": {
+        "architecture": "torchvision.vgg11",
+        "weights": "VGG11_Weights.IMAGENET1K_V1",
+        "url": "https://download.pytorch.org/models/vgg11-8a719046.pth",
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ],
+        "interpolation": "bilinear",
+        "resize_size": 256,
+        "pretrained_loaded": true,
+        "pretraining_data": "ImageNet-1k",
+        "image_size": 224,
+        "fine_tuning": "all_parameters"
+      },
+      "validation": {
+        "accuracy": 0.931,
+        "macro_f1": 0.9309975159105728,
+        "confusion_matrix": [
+          [
+            937,
+            63
+          ],
+          [
+            75,
+            925
+          ]
+        ],
+        "per_class": [
+          {
+            "class": "cat",
+            "precision": 0.9258893280632411,
+            "recall": 0.937,
+            "f1": 0.9314115308151094,
+            "support": 1000
+          },
+          {
+            "class": "dog",
+            "precision": 0.9362348178137652,
+            "recall": 0.925,
+            "f1": 0.9305835010060363,
+            "support": 1000
+          }
+        ],
+        "sample_count": 2000,
+        "loss": 0.1875458903312683
+      },
+      "archive": "docs/phase4/evidence/C2_V01"
+    },
+    {
+      "group": "C2_V01",
+      "id": "C2_V01_123",
+      "seed": 123,
+      "epoch": 10,
+      "demo": false,
+      "root": "phase4",
+      "path": "outputs/phase4/C2_V01_123/seed123/best.pt",
+      "sha256": "e1cba72bbdaba34fb288a31968306321576fd39a76eac98ee9972d8421817e74",
+      "config": {
+        "experiment_id": "C2_V01_123",
+        "model": "vgg11",
+        "baseline": "V01",
+        "purpose": "C2R",
+        "plan": "phase4",
+        "owner_role": "lead",
+        "hypothesis": "",
+        "changed_factor": "label_smoothing",
+        "seed": 123,
+        "split_seed": 42,
+        "data_root": "data",
+        "split_file": "data/splits/cifar10_catdog_seed42.json",
+        "output_root": "outputs/phase4",
+        "pretrained": true,
+        "epochs": 10,
+        "batch_size": 32,
+        "learning_rate": 3e-05,
+        "head_lr": null,
+        "label_smoothing": 0.05,
+        "weight_decay": 0.01,
+        "optimizer": "adamw",
+        "momentum": 0.9,
+        "scheduler": "cosine",
+        "warmup_ratio": 0.05,
+        "augmentation": "flip",
+        "image_size": 224,
+        "amp": true,
+        "num_workers": 4,
+        "device": "cuda",
+        "deterministic": true,
+        "train_fraction": 1.0,
+        "profile": true,
+        "stage": "improvement",
+        "synthetic": false
+      },
+      "fingerprint": "f23f987b77f5ef69084d7127dc01a6687ef0bde5d7f944951ae4330f7b5b1e1e",
+      "preprocessing": {
+        "architecture": "torchvision.vgg11",
+        "weights": "VGG11_Weights.IMAGENET1K_V1",
+        "url": "https://download.pytorch.org/models/vgg11-8a719046.pth",
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ],
+        "interpolation": "bilinear",
+        "resize_size": 256,
+        "pretrained_loaded": true,
+        "pretraining_data": "ImageNet-1k",
+        "image_size": 224,
+        "fine_tuning": "all_parameters"
+      },
+      "validation": {
+        "accuracy": 0.9275,
+        "macro_f1": 0.9274985318452699,
+        "confusion_matrix": [
+          [
+            932,
+            68
+          ],
+          [
+            77,
+            923
+          ]
+        ],
+        "per_class": [
+          {
+            "class": "cat",
+            "precision": 0.9236868186323092,
+            "recall": 0.932,
+            "f1": 0.9278247884519663,
+            "support": 1000
+          },
+          {
+            "class": "dog",
+            "precision": 0.9313824419778002,
+            "recall": 0.923,
+            "f1": 0.9271722752385735,
+            "support": 1000
+          }
+        ],
+        "sample_count": 2000,
+        "loss": 0.19006742191314696
+      },
+      "archive": "docs/phase4/evidence/C2_V01_123"
+    },
+    {
+      "group": "C2_V01",
+      "id": "C2_V01_2026",
+      "seed": 2026,
+      "epoch": 9,
+      "demo": false,
+      "root": "phase4",
+      "path": "outputs/phase4/C2_V01_2026/seed2026/best.pt",
+      "sha256": "7f403c8c604ba73a0906fea5ec7b5a4362f0c4ddbfb9dd7cd58f11178490cbad",
+      "config": {
+        "experiment_id": "C2_V01_2026",
+        "model": "vgg11",
+        "baseline": "V01",
+        "purpose": "C2R",
+        "plan": "phase4",
+        "owner_role": "lead",
+        "hypothesis": "",
+        "changed_factor": "label_smoothing",
+        "seed": 2026,
+        "split_seed": 42,
+        "data_root": "data",
+        "split_file": "data/splits/cifar10_catdog_seed42.json",
+        "output_root": "outputs/phase4",
+        "pretrained": true,
+        "epochs": 10,
+        "batch_size": 32,
+        "learning_rate": 3e-05,
+        "head_lr": null,
+        "label_smoothing": 0.05,
+        "weight_decay": 0.01,
+        "optimizer": "adamw",
+        "momentum": 0.9,
+        "scheduler": "cosine",
+        "warmup_ratio": 0.05,
+        "augmentation": "flip",
+        "image_size": 224,
+        "amp": true,
+        "num_workers": 4,
+        "device": "cuda",
+        "deterministic": true,
+        "train_fraction": 1.0,
+        "profile": true,
+        "stage": "improvement",
+        "synthetic": false
+      },
+      "fingerprint": "44d52fe140ec31fb2cbfb84d102a18f7fcb617faffb002c227d87bd75f867eb0",
+      "preprocessing": {
+        "architecture": "torchvision.vgg11",
+        "weights": "VGG11_Weights.IMAGENET1K_V1",
+        "url": "https://download.pytorch.org/models/vgg11-8a719046.pth",
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ],
+        "interpolation": "bilinear",
+        "resize_size": 256,
+        "pretrained_loaded": true,
+        "pretraining_data": "ImageNet-1k",
+        "image_size": 224,
+        "fine_tuning": "all_parameters"
+      },
+      "validation": {
+        "accuracy": 0.928,
+        "macro_f1": 0.9279988479815677,
+        "confusion_matrix": [
+          [
+            924,
+            76
+          ],
+          [
+            68,
+            932
+          ]
+        ],
+        "per_class": [
+          {
+            "class": "cat",
+            "precision": 0.9314516129032258,
+            "recall": 0.924,
+            "f1": 0.927710843373494,
+            "support": 1000
+          },
+          {
+            "class": "dog",
+            "precision": 0.9246031746031746,
+            "recall": 0.932,
+            "f1": 0.9282868525896414,
+            "support": 1000
+          }
+        ],
+        "sample_count": 2000,
+        "loss": 0.19007045650482177
+      },
+      "archive": "docs/phase4/evidence/C2_V01_2026"
+    },
+    {
+      "group": "B02",
+      "id": "B02",
+      "seed": 42,
+      "epoch": 8,
+      "demo": false,
+      "root": "original",
+      "path": "outputs/B02/seed42/best.pt",
+      "sha256": "2fbc36c594a8d902e269b11e04a0c2f99f73ce6076c2e9bcabce8132e205a970",
+      "config": {
+        "experiment_id": "B02",
+        "model": "resnet18",
+        "baseline": "",
+        "purpose": "Pretrained full-parameter baseline",
+        "plan": "",
+        "owner_role": "",
+        "hypothesis": "",
+        "changed_factor": "",
+        "seed": 42,
+        "split_seed": 42,
+        "data_root": "data",
+        "split_file": "data/splits/cifar10_catdog_seed42.json",
+        "output_root": "outputs",
+        "pretrained": true,
+        "epochs": 10,
+        "batch_size": 32,
+        "learning_rate": 0.0001,
+        "head_lr": null,
+        "label_smoothing": 0.0,
+        "weight_decay": 0.01,
+        "optimizer": "adamw",
+        "momentum": 0.9,
+        "scheduler": "cosine",
+        "warmup_ratio": 0.05,
+        "augmentation": "flip",
+        "image_size": 224,
+        "amp": true,
+        "num_workers": 4,
+        "device": "cuda",
+        "deterministic": true,
+        "train_fraction": 1.0,
+        "profile": true,
+        "stage": "screening",
+        "synthetic": false
+      },
+      "fingerprint": "26b5f957e806f32fd32129b68fba580f3cf73f089b6088bb1fba8cb8b5b8e3df",
+      "preprocessing": {
+        "architecture": "torchvision.resnet18",
+        "weights": "ResNet18_Weights.IMAGENET1K_V1",
+        "url": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ],
+        "interpolation": "bilinear",
+        "resize_size": 256,
+        "pretrained_loaded": true,
+        "pretraining_data": "ImageNet-1k",
+        "image_size": 224,
+        "fine_tuning": "all_parameters"
+      },
+      "validation": {
+        "accuracy": 0.9435,
+        "macro_f1": 0.9434999858749965,
+        "confusion_matrix": [
+          [
+            944,
+            56
+          ],
+          [
+            57,
+            943
+          ]
+        ],
+        "per_class": [
+          {
+            "class": "cat",
+            "precision": 0.9430569430569431,
+            "recall": 0.944,
+            "f1": 0.943528235882059,
+            "support": 1000
+          },
+          {
+            "class": "dog",
+            "precision": 0.943943943943944,
+            "recall": 0.943,
+            "f1": 0.943471735867934,
+            "support": 1000
+          }
+        ],
+        "sample_count": 2000,
+        "loss": 0.17502089524269104
+      },
+      "archive": "docs/evidence/baseline_seed42/B02"
+    },
+    {
+      "group": "B02",
+      "id": "A_B02_123",
+      "seed": 123,
+      "epoch": 8,
+      "demo": false,
+      "root": "phase4",
+      "path": "outputs/phase4/A_B02_123/seed123/best.pt",
+      "sha256": "19de8e88cae7e1366ea353db674e1cbd33f9bcdab4f341c43eb648e5bc02fbfb",
+      "config": {
+        "experiment_id": "A_B02_123",
+        "model": "resnet18",
+        "baseline": "B02",
+        "purpose": "A",
+        "plan": "phase4",
+        "owner_role": "lead",
+        "hypothesis": "",
+        "changed_factor": "seed",
+        "seed": 123,
+        "split_seed": 42,
+        "data_root": "data",
+        "split_file": "data/splits/cifar10_catdog_seed42.json",
+        "output_root": "outputs/phase4",
+        "pretrained": true,
+        "epochs": 10,
+        "batch_size": 32,
+        "learning_rate": 0.0001,
+        "head_lr": null,
+        "label_smoothing": 0.0,
+        "weight_decay": 0.01,
+        "optimizer": "adamw",
+        "momentum": 0.9,
+        "scheduler": "cosine",
+        "warmup_ratio": 0.05,
+        "augmentation": "flip",
+        "image_size": 224,
+        "amp": true,
+        "num_workers": 4,
+        "device": "cuda",
+        "deterministic": true,
+        "train_fraction": 1.0,
+        "profile": true,
+        "stage": "improvement",
+        "synthetic": false
+      },
+      "fingerprint": "a835c86d0bbf97038ecbef8aed8908e6551f960f5cffb3a591bf59bb0067f1d9",
+      "preprocessing": {
+        "architecture": "torchvision.resnet18",
+        "weights": "ResNet18_Weights.IMAGENET1K_V1",
+        "url": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ],
+        "interpolation": "bilinear",
+        "resize_size": 256,
+        "pretrained_loaded": true,
+        "pretraining_data": "ImageNet-1k",
+        "image_size": 224,
+        "fine_tuning": "all_parameters"
+      },
+      "validation": {
+        "accuracy": 0.9365,
+        "macro_f1": 0.9364964279240707,
+        "confusion_matrix": [
+          [
+            944,
+            56
+          ],
+          [
+            71,
+            929
+          ]
+        ],
+        "per_class": [
+          {
+            "class": "cat",
+            "precision": 0.9300492610837439,
+            "recall": 0.944,
+            "f1": 0.9369727047146402,
+            "support": 1000
+          },
+          {
+            "class": "dog",
+            "precision": 0.9431472081218274,
+            "recall": 0.929,
+            "f1": 0.9360201511335012,
+            "support": 1000
+          }
+        ],
+        "sample_count": 2000,
+        "loss": 0.1830048354268074
+      },
+      "archive": "docs/phase4/evidence/A_B02_123"
+    },
+    {
+      "group": "B02",
+      "id": "A_B02_2026",
+      "seed": 2026,
+      "epoch": 8,
+      "demo": false,
+      "root": "phase4",
+      "path": "outputs/phase4/A_B02_2026/seed2026/best.pt",
+      "sha256": "08e9c0985f17cd8b68f15ed9cd3bc0c21224d6a8bd33de53f2cc8e8ad076b896",
+      "config": {
+        "experiment_id": "A_B02_2026",
+        "model": "resnet18",
+        "baseline": "B02",
+        "purpose": "A",
+        "plan": "phase4",
+        "owner_role": "lead",
+        "hypothesis": "",
+        "changed_factor": "seed",
+        "seed": 2026,
+        "split_seed": 42,
+        "data_root": "data",
+        "split_file": "data/splits/cifar10_catdog_seed42.json",
+        "output_root": "outputs/phase4",
+        "pretrained": true,
+        "epochs": 10,
+        "batch_size": 32,
+        "learning_rate": 0.0001,
+        "head_lr": null,
+        "label_smoothing": 0.0,
+        "weight_decay": 0.01,
+        "optimizer": "adamw",
+        "momentum": 0.9,
+        "scheduler": "cosine",
+        "warmup_ratio": 0.05,
+        "augmentation": "flip",
+        "image_size": 224,
+        "amp": true,
+        "num_workers": 4,
+        "device": "cuda",
+        "deterministic": true,
+        "train_fraction": 1.0,
+        "profile": true,
+        "stage": "improvement",
+        "synthetic": false
+      },
+      "fingerprint": "ba29542c6a0e3674c47bf8476def887428796c67138f0cfaa72644e8df2cb807",
+      "preprocessing": {
+        "architecture": "torchvision.resnet18",
+        "weights": "ResNet18_Weights.IMAGENET1K_V1",
+        "url": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ],
+        "interpolation": "bilinear",
+        "resize_size": 256,
+        "pretrained_loaded": true,
+        "pretraining_data": "ImageNet-1k",
+        "image_size": 224,
+        "fine_tuning": "all_parameters"
+      },
+      "validation": {
+        "accuracy": 0.9415,
+        "macro_f1": 0.9414957730696043,
+        "confusion_matrix": [
+          [
+            950,
+            50
+          ],
+          [
+            67,
+            933
+          ]
+        ],
+        "per_class": [
+          {
+            "class": "cat",
+            "precision": 0.9341199606686332,
+            "recall": 0.95,
+            "f1": 0.9419930589985126,
+            "support": 1000
+          },
+          {
+            "class": "dog",
+            "precision": 0.9491353001017294,
+            "recall": 0.933,
+            "f1": 0.9409984871406959,
+            "support": 1000
+          }
+        ],
+        "sample_count": 2000,
+        "loss": 0.16953434467315673
+      },
+      "archive": "docs/phase4/evidence/A_B02_2026"
+    },
+    {
+      "group": "O02",
+      "id": "O02",
+      "seed": 42,
+      "epoch": 10,
+      "demo": true,
+      "root": "phase4",
+      "path": "outputs/phase4/O02/seed42/best.pt",
+      "sha256": "8c3ea1d6edad5436c8181052767419a9f931a962c232ee456bf6a602707082d0",
+      "config": {
+        "experiment_id": "O02",
+        "model": "resnet18",
+        "baseline": "R02",
+        "purpose": "B",
+        "plan": "phase4",
+        "owner_role": "lead",
+        "hypothesis": "",
+        "changed_factor": "augmentation",
+        "seed": 42,
+        "split_seed": 42,
+        "data_root": "data",
+        "split_file": "data/splits/cifar10_catdog_seed42.json",
+        "output_root": "outputs/phase4",
+        "pretrained": true,
+        "epochs": 10,
+        "batch_size": 32,
+        "learning_rate": 0.0003,
+        "head_lr": null,
+        "label_smoothing": 0.0,
+        "weight_decay": 0.01,
+        "optimizer": "adamw",
+        "momentum": 0.9,
+        "scheduler": "cosine",
+        "warmup_ratio": 0.05,
+        "augmentation": "color_jitter",
+        "image_size": 224,
+        "amp": true,
+        "num_workers": 4,
+        "device": "cuda",
+        "deterministic": true,
+        "train_fraction": 1.0,
+        "profile": true,
+        "stage": "improvement",
+        "synthetic": false
+      },
+      "fingerprint": "c522c775b924292dfebd6e80cdf3639617a835524578f1a7908ecca2e5152e76",
+      "preprocessing": {
+        "architecture": "torchvision.resnet18",
+        "weights": "ResNet18_Weights.IMAGENET1K_V1",
+        "url": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ],
+        "interpolation": "bilinear",
+        "resize_size": 256,
+        "pretrained_loaded": true,
+        "pretraining_data": "ImageNet-1k",
+        "image_size": 224,
+        "fine_tuning": "all_parameters"
+      },
+      "validation": {
+        "accuracy": 0.947,
+        "macro_f1": 0.9469980919313095,
+        "confusion_matrix": [
+          [
+            953,
+            47
+          ],
+          [
+            59,
+            941
+          ]
+        ],
+        "per_class": [
+          {
+            "class": "cat",
+            "precision": 0.941699604743083,
+            "recall": 0.953,
+            "f1": 0.9473161033797217,
+            "support": 1000
+          },
+          {
+            "class": "dog",
+            "precision": 0.9524291497975709,
+            "recall": 0.941,
+            "f1": 0.9466800804828973,
+            "support": 1000
+          }
+        ],
+        "sample_count": 2000,
+        "loss": 0.16428141492605208
+      },
+      "archive": "docs/phase4/evidence/O02"
+    },
+    {
+      "group": "O02",
+      "id": "J_O02_123",
+      "seed": 123,
+      "epoch": 9,
+      "demo": false,
+      "root": "phase4",
+      "path": "outputs/phase4/J_O02_123/seed123/best.pt",
+      "sha256": "6553a634958ff6cc9043bdb757db0105999b8222c22ced4754ab840cedaf674a",
+      "config": {
+        "experiment_id": "J_O02_123",
+        "model": "resnet18",
+        "baseline": "R02",
+        "purpose": "B2",
+        "plan": "phase4",
+        "owner_role": "lead",
+        "hypothesis": "",
+        "changed_factor": "augmentation",
+        "seed": 123,
+        "split_seed": 42,
+        "data_root": "data",
+        "split_file": "data/splits/cifar10_catdog_seed42.json",
+        "output_root": "outputs/phase4",
+        "pretrained": true,
+        "epochs": 10,
+        "batch_size": 32,
+        "learning_rate": 0.0003,
+        "head_lr": null,
+        "label_smoothing": 0.0,
+        "weight_decay": 0.01,
+        "optimizer": "adamw",
+        "momentum": 0.9,
+        "scheduler": "cosine",
+        "warmup_ratio": 0.05,
+        "augmentation": "color_jitter",
+        "image_size": 224,
+        "amp": true,
+        "num_workers": 4,
+        "device": "cuda",
+        "deterministic": true,
+        "train_fraction": 1.0,
+        "profile": true,
+        "stage": "improvement",
+        "synthetic": false
+      },
+      "fingerprint": "5f11b34f8c604889f4e4299732546b17e6249f4f42008564819834905021b0bf",
+      "preprocessing": {
+        "architecture": "torchvision.resnet18",
+        "weights": "ResNet18_Weights.IMAGENET1K_V1",
+        "url": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ],
+        "interpolation": "bilinear",
+        "resize_size": 256,
+        "pretrained_loaded": true,
+        "pretraining_data": "ImageNet-1k",
+        "image_size": 224,
+        "fine_tuning": "all_parameters"
+      },
+      "validation": {
+        "accuracy": 0.9395,
+        "macro_f1": 0.9394996218726367,
+        "confusion_matrix": [
+          [
+            942,
+            58
+          ],
+          [
+            63,
+            937
+          ]
+        ],
+        "per_class": [
+          {
+            "class": "cat",
+            "precision": 0.9373134328358209,
+            "recall": 0.942,
+            "f1": 0.9396508728179551,
+            "support": 1000
+          },
+          {
+            "class": "dog",
+            "precision": 0.9417085427135679,
+            "recall": 0.937,
+            "f1": 0.9393483709273183,
+            "support": 1000
+          }
+        ],
+        "sample_count": 2000,
+        "loss": 0.19678079986572267
+      },
+      "archive": "docs/phase4/evidence/J_O02_123"
+    },
+    {
+      "group": "O02",
+      "id": "J_O02_2026",
+      "seed": 2026,
+      "epoch": 10,
+      "demo": false,
+      "root": "phase4",
+      "path": "outputs/phase4/J_O02_2026/seed2026/best.pt",
+      "sha256": "e1447c870af0ab3fb9b2c7ccdc957bbf497008828fa5f2bbf2aa4a3ec4e007e3",
+      "config": {
+        "experiment_id": "J_O02_2026",
+        "model": "resnet18",
+        "baseline": "R02",
+        "purpose": "B2",
+        "plan": "phase4",
+        "owner_role": "lead",
+        "hypothesis": "",
+        "changed_factor": "augmentation",
+        "seed": 2026,
+        "split_seed": 42,
+        "data_root": "data",
+        "split_file": "data/splits/cifar10_catdog_seed42.json",
+        "output_root": "outputs/phase4",
+        "pretrained": true,
+        "epochs": 10,
+        "batch_size": 32,
+        "learning_rate": 0.0003,
+        "head_lr": null,
+        "label_smoothing": 0.0,
+        "weight_decay": 0.01,
+        "optimizer": "adamw",
+        "momentum": 0.9,
+        "scheduler": "cosine",
+        "warmup_ratio": 0.05,
+        "augmentation": "color_jitter",
+        "image_size": 224,
+        "amp": true,
+        "num_workers": 4,
+        "device": "cuda",
+        "deterministic": true,
+        "train_fraction": 1.0,
+        "profile": true,
+        "stage": "improvement",
+        "synthetic": false
+      },
+      "fingerprint": "3fab7b4ed3417a69fb8f911389373cf64763ce7adbb2cb5623ab469917e54e33",
+      "preprocessing": {
+        "architecture": "torchvision.resnet18",
+        "weights": "ResNet18_Weights.IMAGENET1K_V1",
+        "url": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ],
+        "interpolation": "bilinear",
+        "resize_size": 256,
+        "pretrained_loaded": true,
+        "pretraining_data": "ImageNet-1k",
+        "image_size": 224,
+        "fine_tuning": "all_parameters"
+      },
+      "validation": {
+        "accuracy": 0.945,
+        "macro_f1": 0.9449980199287173,
+        "confusion_matrix": [
+          [
+            951,
+            49
+          ],
+          [
+            61,
+            939
+          ]
+        ],
+        "per_class": [
+          {
+            "class": "cat",
+            "precision": 0.9397233201581028,
+            "recall": 0.951,
+            "f1": 0.9453280318091452,
+            "support": 1000
+          },
+          {
+            "class": "dog",
+            "precision": 0.9504048582995951,
+            "recall": 0.939,
+            "f1": 0.9446680080482897,
+            "support": 1000
+          }
+        ],
+        "sample_count": 2000,
+        "loss": 0.16959000140428543
+      },
+      "archive": "docs/phase4/evidence/J_O02_2026"
+    },
+    {
+      "group": "B03",
+      "id": "B03",
+      "seed": 42,
+      "epoch": 9,
+      "demo": false,
+      "root": "original",
+      "path": "outputs/B03/seed42/best.pt",
+      "sha256": "6c07d68b574c0219ee54f90abc58d1f26fd7e24fb5ae21df5513191f77e19898",
+      "config": {
+        "experiment_id": "B03",
+        "model": "vit_small",
+        "baseline": "",
+        "purpose": "Pretrained full-parameter baseline",
+        "plan": "",
+        "owner_role": "",
+        "hypothesis": "",
+        "changed_factor": "",
+        "seed": 42,
+        "split_seed": 42,
+        "data_root": "data",
+        "split_file": "data/splits/cifar10_catdog_seed42.json",
+        "output_root": "outputs",
+        "pretrained": true,
+        "epochs": 10,
+        "batch_size": 32,
+        "learning_rate": 0.0001,
+        "head_lr": null,
+        "label_smoothing": 0.0,
+        "weight_decay": 0.01,
+        "optimizer": "adamw",
+        "momentum": 0.9,
+        "scheduler": "cosine",
+        "warmup_ratio": 0.05,
+        "augmentation": "flip",
+        "image_size": 224,
+        "amp": true,
+        "num_workers": 4,
+        "device": "cuda",
+        "deterministic": true,
+        "train_fraction": 1.0,
+        "profile": true,
+        "stage": "screening",
+        "synthetic": false
+      },
+      "fingerprint": "e0c95be7aa40ccb100c2276a2db3db42e9ae4aae97c7f4475cc15af1ab1981e3",
+      "preprocessing": {
+        "architecture": "vit_small_patch16_224.augreg_in1k",
+        "weights": "vit_small_patch16_224.augreg_in1k",
+        "url": "https://huggingface.co/timm/vit_small_patch16_224.augreg_in1k",
+        "mean": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "std": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "interpolation": "bicubic",
+        "resize_size": 248,
+        "pretrained_loaded": true,
+        "pretraining_data": "ImageNet-1k",
+        "image_size": 224,
+        "fine_tuning": "all_parameters"
+      },
+      "validation": {
+        "accuracy": 0.962,
+        "macro_f1": 0.961999847999392,
+        "confusion_matrix": [
+          [
+            964,
+            36
+          ],
+          [
+            40,
+            960
+          ]
+        ],
+        "per_class": [
+          {
+            "class": "cat",
+            "precision": 0.9601593625498008,
+            "recall": 0.964,
+            "f1": 0.9620758483033932,
+            "support": 1000
+          },
+          {
+            "class": "dog",
+            "precision": 0.963855421686747,
+            "recall": 0.96,
+            "f1": 0.9619238476953907,
+            "support": 1000
+          }
+        ],
+        "sample_count": 2000,
+        "loss": 0.14550381839275361
+      },
+      "archive": "docs/evidence/baseline_seed42/B03"
+    },
+    {
+      "group": "B03",
+      "id": "A_B03_123",
+      "seed": 123,
+      "epoch": 9,
+      "demo": false,
+      "root": "phase4",
+      "path": "outputs/phase4/A_B03_123/seed123/best.pt",
+      "sha256": "3b6bbe04f99afda1257ea07ffa5bb94d1821ff07cd57ba6110b6484b18045843",
+      "config": {
+        "experiment_id": "A_B03_123",
+        "model": "vit_small",
+        "baseline": "B03",
+        "purpose": "A",
+        "plan": "phase4",
+        "owner_role": "lead",
+        "hypothesis": "",
+        "changed_factor": "seed",
+        "seed": 123,
+        "split_seed": 42,
+        "data_root": "data",
+        "split_file": "data/splits/cifar10_catdog_seed42.json",
+        "output_root": "outputs/phase4",
+        "pretrained": true,
+        "epochs": 10,
+        "batch_size": 32,
+        "learning_rate": 0.0001,
+        "head_lr": null,
+        "label_smoothing": 0.0,
+        "weight_decay": 0.01,
+        "optimizer": "adamw",
+        "momentum": 0.9,
+        "scheduler": "cosine",
+        "warmup_ratio": 0.05,
+        "augmentation": "flip",
+        "image_size": 224,
+        "amp": true,
+        "num_workers": 4,
+        "device": "cuda",
+        "deterministic": true,
+        "train_fraction": 1.0,
+        "profile": true,
+        "stage": "improvement",
+        "synthetic": false
+      },
+      "fingerprint": "32a489c0bf5896cd1d4b183c975740cb2c6f6eb1b79c3b95ce224818d1b6fe45",
+      "preprocessing": {
+        "architecture": "vit_small_patch16_224.augreg_in1k",
+        "weights": "vit_small_patch16_224.augreg_in1k",
+        "url": "https://huggingface.co/timm/vit_small_patch16_224.augreg_in1k",
+        "mean": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "std": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "interpolation": "bicubic",
+        "resize_size": 248,
+        "pretrained_loaded": true,
+        "pretraining_data": "ImageNet-1k",
+        "image_size": 224,
+        "fine_tuning": "all_parameters"
+      },
+      "validation": {
+        "accuracy": 0.961,
+        "macro_f1": 0.9609975038402457,
+        "confusion_matrix": [
+          [
+            953,
+            47
+          ],
+          [
+            31,
+            969
+          ]
+        ],
+        "per_class": [
+          {
+            "class": "cat",
+            "precision": 0.9684959349593496,
+            "recall": 0.953,
+            "f1": 0.9606854838709677,
+            "support": 1000
+          },
+          {
+            "class": "dog",
+            "precision": 0.9537401574803149,
+            "recall": 0.969,
+            "f1": 0.9613095238095237,
+            "support": 1000
+          }
+        ],
+        "sample_count": 2000,
+        "loss": 0.1363715953230858
+      },
+      "archive": "docs/phase4/evidence/A_B03_123"
+    },
+    {
+      "group": "B03",
+      "id": "A_B03_2026",
+      "seed": 2026,
+      "epoch": 8,
+      "demo": false,
+      "root": "phase4",
+      "path": "outputs/phase4/A_B03_2026/seed2026/best.pt",
+      "sha256": "6b4a2c22aa669936cbd5fce2a2b36bf962c4c3e612626997a2bb1772cced9cd8",
+      "config": {
+        "experiment_id": "A_B03_2026",
+        "model": "vit_small",
+        "baseline": "B03",
+        "purpose": "A",
+        "plan": "phase4",
+        "owner_role": "lead",
+        "hypothesis": "",
+        "changed_factor": "seed",
+        "seed": 2026,
+        "split_seed": 42,
+        "data_root": "data",
+        "split_file": "data/splits/cifar10_catdog_seed42.json",
+        "output_root": "outputs/phase4",
+        "pretrained": true,
+        "epochs": 10,
+        "batch_size": 32,
+        "learning_rate": 0.0001,
+        "head_lr": null,
+        "label_smoothing": 0.0,
+        "weight_decay": 0.01,
+        "optimizer": "adamw",
+        "momentum": 0.9,
+        "scheduler": "cosine",
+        "warmup_ratio": 0.05,
+        "augmentation": "flip",
+        "image_size": 224,
+        "amp": true,
+        "num_workers": 4,
+        "device": "cuda",
+        "deterministic": true,
+        "train_fraction": 1.0,
+        "profile": true,
+        "stage": "improvement",
+        "synthetic": false
+      },
+      "fingerprint": "de1d679eec996b28465596b749eee025efceb6959677e5eb3e1603d23e4aca55",
+      "preprocessing": {
+        "architecture": "vit_small_patch16_224.augreg_in1k",
+        "weights": "vit_small_patch16_224.augreg_in1k",
+        "url": "https://huggingface.co/timm/vit_small_patch16_224.augreg_in1k",
+        "mean": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "std": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "interpolation": "bicubic",
+        "resize_size": 248,
+        "pretrained_loaded": true,
+        "pretraining_data": "ImageNet-1k",
+        "image_size": 224,
+        "fine_tuning": "all_parameters"
+      },
+      "validation": {
+        "accuracy": 0.9625,
+        "macro_f1": 0.9624992406096224,
+        "confusion_matrix": [
+          [
+            958,
+            42
+          ],
+          [
+            33,
+            967
+          ]
+        ],
+        "per_class": [
+          {
+            "class": "cat",
+            "precision": 0.9667003027245207,
+            "recall": 0.958,
+            "f1": 0.9623304871923657,
+            "support": 1000
+          },
+          {
+            "class": "dog",
+            "precision": 0.958374628344896,
+            "recall": 0.967,
+            "f1": 0.9626679940268791,
+            "support": 1000
+          }
+        ],
+        "sample_count": 2000,
+        "loss": 0.1536462256908417
+      },
+      "archive": "docs/phase4/evidence/A_B03_2026"
+    },
+    {
+      "group": "T03",
+      "id": "T03",
+      "seed": 42,
+      "epoch": 9,
+      "demo": true,
+      "root": "original",
+      "path": "outputs/phase3/T03/seed42/best.pt",
+      "sha256": "c13ba1560f09822f1cdbee45b558b17a3356cfe254fe73f3b0d50e3f7435a841",
+      "config": {
+        "experiment_id": "T03",
+        "model": "vit_small",
+        "baseline": "B03",
+        "purpose": "单因素调参：更强正则化能否减轻验证Loss回升",
+        "plan": "phase3",
+        "owner_role": "组员C",
+        "hypothesis": "更强正则化能否减轻验证Loss回升",
+        "changed_factor": "weight_decay",
+        "seed": 42,
+        "split_seed": 42,
+        "data_root": "data",
+        "split_file": "data/splits/cifar10_catdog_seed42.json",
+        "output_root": "outputs/phase3",
+        "pretrained": true,
+        "epochs": 10,
+        "batch_size": 32,
+        "learning_rate": 0.0001,
+        "head_lr": null,
+        "label_smoothing": 0.0,
+        "weight_decay": 0.05,
+        "optimizer": "adamw",
+        "momentum": 0.9,
+        "scheduler": "cosine",
+        "warmup_ratio": 0.05,
+        "augmentation": "flip",
+        "image_size": 224,
+        "amp": true,
+        "num_workers": 4,
+        "device": "cuda",
+        "deterministic": true,
+        "train_fraction": 1.0,
+        "profile": true,
+        "stage": "screening",
+        "synthetic": false
+      },
+      "fingerprint": "1706c9d0d331ad3fa8b9e03515bfa934b5d242e73ae795add871f1ee9dcb54c5",
+      "preprocessing": {
+        "architecture": "vit_small_patch16_224.augreg_in1k",
+        "weights": "vit_small_patch16_224.augreg_in1k",
+        "url": "https://huggingface.co/timm/vit_small_patch16_224.augreg_in1k",
+        "mean": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "std": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "interpolation": "bicubic",
+        "resize_size": 248,
+        "pretrained_loaded": true,
+        "pretraining_data": "ImageNet-1k",
+        "image_size": 224,
+        "fine_tuning": "all_parameters"
+      },
+      "validation": {
+        "accuracy": 0.967,
+        "macro_f1": 0.9669998679994719,
+        "confusion_matrix": [
+          [
+            965,
+            35
+          ],
+          [
+            31,
+            969
+          ]
+        ],
+        "per_class": [
+          {
+            "class": "cat",
+            "precision": 0.9688755020080321,
+            "recall": 0.965,
+            "f1": 0.9669338677354709,
+            "support": 1000
+          },
+          {
+            "class": "dog",
+            "precision": 0.9651394422310757,
+            "recall": 0.969,
+            "f1": 0.967065868263473,
+            "support": 1000
+          }
+        ],
+        "sample_count": 2000,
+        "loss": 0.12935804563760758
+      },
+      "archive": "docs/analysis/vit_small/evidence/T03"
+    },
+    {
+      "group": "T03",
+      "id": "A_T03_123",
+      "seed": 123,
+      "epoch": 8,
+      "demo": false,
+      "root": "phase4",
+      "path": "outputs/phase4/A_T03_123/seed123/best.pt",
+      "sha256": "a9bf4ffb724d05ddd5339ab4add986dc76f847a629ac9f3681cfd75f48c4f884",
+      "config": {
+        "experiment_id": "A_T03_123",
+        "model": "vit_small",
+        "baseline": "T03",
+        "purpose": "A",
+        "plan": "phase4",
+        "owner_role": "lead",
+        "hypothesis": "",
+        "changed_factor": "seed",
+        "seed": 123,
+        "split_seed": 42,
+        "data_root": "data",
+        "split_file": "data/splits/cifar10_catdog_seed42.json",
+        "output_root": "outputs/phase4",
+        "pretrained": true,
+        "epochs": 10,
+        "batch_size": 32,
+        "learning_rate": 0.0001,
+        "head_lr": null,
+        "label_smoothing": 0.0,
+        "weight_decay": 0.05,
+        "optimizer": "adamw",
+        "momentum": 0.9,
+        "scheduler": "cosine",
+        "warmup_ratio": 0.05,
+        "augmentation": "flip",
+        "image_size": 224,
+        "amp": true,
+        "num_workers": 4,
+        "device": "cuda",
+        "deterministic": true,
+        "train_fraction": 1.0,
+        "profile": true,
+        "stage": "improvement",
+        "synthetic": false
+      },
+      "fingerprint": "093d69592d6a20f1c2988b129804e82cfdb7ef55edd39b906ae2aac9fc7d067c",
+      "preprocessing": {
+        "architecture": "vit_small_patch16_224.augreg_in1k",
+        "weights": "vit_small_patch16_224.augreg_in1k",
+        "url": "https://huggingface.co/timm/vit_small_patch16_224.augreg_in1k",
+        "mean": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "std": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "interpolation": "bicubic",
+        "resize_size": 248,
+        "pretrained_loaded": true,
+        "pretraining_data": "ImageNet-1k",
+        "image_size": 224,
+        "fine_tuning": "all_parameters"
+      },
+      "validation": {
+        "accuracy": 0.9625,
+        "macro_f1": 0.9624999156248102,
+        "confusion_matrix": [
+          [
+            964,
+            36
+          ],
+          [
+            39,
+            961
+          ]
+        ],
+        "per_class": [
+          {
+            "class": "cat",
+            "precision": 0.9611166500498505,
+            "recall": 0.964,
+            "f1": 0.962556165751373,
+            "support": 1000
+          },
+          {
+            "class": "dog",
+            "precision": 0.9638916750250752,
+            "recall": 0.961,
+            "f1": 0.9624436654982473,
+            "support": 1000
+          }
+        ],
+        "sample_count": 2000,
+        "loss": 0.17491097378730774
+      },
+      "archive": "docs/phase4/evidence/A_T03_123"
+    },
+    {
+      "group": "T03",
+      "id": "A_T03_2026",
+      "seed": 2026,
+      "epoch": 10,
+      "demo": false,
+      "root": "phase4",
+      "path": "outputs/phase4/A_T03_2026/seed2026/best.pt",
+      "sha256": "778fe5e4ad0653681bbb1c04c5194270aa208cf86129bd287c910a0861b1e086",
+      "config": {
+        "experiment_id": "A_T03_2026",
+        "model": "vit_small",
+        "baseline": "T03",
+        "purpose": "A",
+        "plan": "phase4",
+        "owner_role": "lead",
+        "hypothesis": "",
+        "changed_factor": "seed",
+        "seed": 2026,
+        "split_seed": 42,
+        "data_root": "data",
+        "split_file": "data/splits/cifar10_catdog_seed42.json",
+        "output_root": "outputs/phase4",
+        "pretrained": true,
+        "epochs": 10,
+        "batch_size": 32,
+        "learning_rate": 0.0001,
+        "head_lr": null,
+        "label_smoothing": 0.0,
+        "weight_decay": 0.05,
+        "optimizer": "adamw",
+        "momentum": 0.9,
+        "scheduler": "cosine",
+        "warmup_ratio": 0.05,
+        "augmentation": "flip",
+        "image_size": 224,
+        "amp": true,
+        "num_workers": 4,
+        "device": "cuda",
+        "deterministic": true,
+        "train_fraction": 1.0,
+        "profile": true,
+        "stage": "improvement",
+        "synthetic": false
+      },
+      "fingerprint": "4cdc907ed51b10c09dfe2addc3a554d18817d2e58ba0283b9b131417014eb4f0",
+      "preprocessing": {
+        "architecture": "vit_small_patch16_224.augreg_in1k",
+        "weights": "vit_small_patch16_224.augreg_in1k",
+        "url": "https://huggingface.co/timm/vit_small_patch16_224.augreg_in1k",
+        "mean": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "std": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "interpolation": "bicubic",
+        "resize_size": 248,
+        "pretrained_loaded": true,
+        "pretraining_data": "ImageNet-1k",
+        "image_size": 224,
+        "fine_tuning": "all_parameters"
+      },
+      "validation": {
+        "accuracy": 0.964,
+        "macro_f1": 0.9639998559994241,
+        "confusion_matrix": [
+          [
+            962,
+            38
+          ],
+          [
+            34,
+            966
+          ]
+        ],
+        "per_class": [
+          {
+            "class": "cat",
+            "precision": 0.9658634538152611,
+            "recall": 0.962,
+            "f1": 0.9639278557114228,
+            "support": 1000
+          },
+          {
+            "class": "dog",
+            "precision": 0.9621513944223108,
+            "recall": 0.966,
+            "f1": 0.9640718562874252,
+            "support": 1000
+          }
+        ],
+        "sample_count": 2000,
+        "loss": 0.14273309606313705
+      },
+      "archive": "docs/phase4/evidence/A_T03_2026"
+    }
+  ]
+}
