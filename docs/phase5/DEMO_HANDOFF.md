@@ -12,6 +12,7 @@
 ```python
 from catdog.evaluate import predict
 
+
 def classify(image_path, model_id="T03"):
     if model_id not in {"T03", "O02", "V01", "C2_V01"}:
         raise ValueError("Unknown model")
