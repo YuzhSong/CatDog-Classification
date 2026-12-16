@@ -162,8 +162,12 @@ def predict(checkpoint_path, image_path, device="auto"):
         sample = transform(image.convert("RGB")).unsqueeze(0).to(config.device)
     with torch.inference_mode():
         probabilities = model(sample).float().softmax(1)[0].cpu().tolist()
+    category = CLASS_NAMES[max(range(2), key=probabilities.__getitem__)]
     return {
-        "prediction": CLASS_NAMES[max(range(2), key=probabilities.__getitem__)],
+        "prediction": category,
+        "predicted_class": category,
+        "cat_probability": probabilities[0],
+        "dog_probability": probabilities[1],
         "probabilities": dict(zip(CLASS_NAMES, probabilities, strict=True)),
         "checkpoint": str(checkpoint_path),
         "synthetic_training": config.synthetic,
